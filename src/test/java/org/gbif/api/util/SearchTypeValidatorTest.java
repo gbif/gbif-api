@@ -283,6 +283,7 @@ public class SearchTypeValidatorTest {
     "GADM_LEVEL_1_GID",
     "GADM_LEVEL_2_GID",
     "GADM_LEVEL_3_GID",
+    "MARINE_REGION",
     "IUCN_RED_LIST_CATEGORY",
     "TAXONOMIC_ISSUE",
     "ENVIRONMENTS",
