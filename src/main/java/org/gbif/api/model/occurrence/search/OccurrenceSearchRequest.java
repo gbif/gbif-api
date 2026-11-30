@@ -220,6 +220,10 @@ public class OccurrenceSearchRequest extends FacetedSearchRequest<OccurrenceSear
     addParameter(OccurrenceSearchParameter.MARINE_REGION, marineRegion);
   }
 
+  public void addKbaSiteIdFilter(String kbaSiteId) {
+    addParameter(OccurrenceSearchParameter.KBA_SITE_ID, kbaSiteId);
+  }
+
   public void addGeologicalTimeFilter(String geologicalTimeConcept) {
     addParameter(OccurrenceSearchParameter.GEOLOGICAL_TIME, geologicalTimeConcept);
   }

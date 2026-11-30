@@ -666,6 +666,11 @@ public class OccurrenceSearchParameter implements SearchParameter, Serializable 
   public final static OccurrenceSearchParameter MARINE_REGION = new OccurrenceSearchParameter("MARINE_REGION", String.class, ALPHANUMERIC);
 
   /**
+   * A <a href="https://www.keybiodiversityareas.org/">Key Biodiversity Area</a> (KBA) site identifier.
+   */
+  public final static OccurrenceSearchParameter KBA_SITE_ID = new OccurrenceSearchParameter("KBA_SITE_ID", String.class, ALPHANUMERIC);
+
+  /**
    * The life stage of an occurrence.
    */
   public final static OccurrenceSearchParameter   LIFE_STAGE = new OccurrenceSearchParameter("LIFE_STAGE", String.class, ALPHABETIC);
