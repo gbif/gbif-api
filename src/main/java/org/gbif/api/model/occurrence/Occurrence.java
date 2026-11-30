@@ -583,14 +583,14 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
       "Large Marine Ecosystem (LME) layers.\n\n" +
       "This value is applied by GBIF's processing based on the coordinates of the occurrence."
   )
-  private List<String> marineRegion = new ArrayList<>();
+  private List<String> marineRegionID = new ArrayList<>();
 
   @Schema(
     description = "Identifiers of the [Key Biodiversity Area](https://www.keybiodiversityareas.org/) (KBA) sites " +
       "containing the occurrence.\n\n" +
       "This value is applied by GBIF's processing based on the coordinates of the occurrence."
   )
-  private List<String> kbaSiteId = new ArrayList<>();
+  private List<String> kbaSiteID = new ArrayList<>();
 
   @Schema(
     description = "A list (concatenated and separated) of geographic names less specific than the information captured in the dwc:locality term.",
@@ -1758,23 +1758,23 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   /**
    * The identifiers (MRGIDs) of the Marine Regions (EEZ, IHO and LME) containing the occurrence.
    */
-  public List<String> getMarineRegion() {
-    return marineRegion;
+  public List<String> getMarineRegionID() {
+    return marineRegionID;
   }
 
-  public void setMarineRegion(List<String> marineRegion) {
-    this.marineRegion = marineRegion;
+  public void setMarineRegionID(List<String> marineRegionID) {
+    this.marineRegionID = marineRegionID;
   }
 
   /**
    * The identifiers of the Key Biodiversity Area (KBA) sites containing the occurrence.
    */
-  public List<String> getKbaSiteId() {
-    return kbaSiteId;
+  public List<String> getKbaSiteID() {
+    return kbaSiteID;
   }
 
-  public void setKbaSiteId(List<String> kbaSiteId) {
-    this.kbaSiteId = kbaSiteId;
+  public void setKbaSiteID(List<String> kbaSiteID) {
+    this.kbaSiteID = kbaSiteID;
   }
 
   @Nullable
