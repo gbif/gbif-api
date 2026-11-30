@@ -586,6 +586,13 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   private List<String> marineRegion = new ArrayList<>();
 
   @Schema(
+    description = "Identifiers of the [Key Biodiversity Area](https://www.keybiodiversityareas.org/) (KBA) sites " +
+      "containing the occurrence.\n\n" +
+      "This value is applied by GBIF's processing based on the coordinates of the occurrence."
+  )
+  private List<String> kbaSiteId = new ArrayList<>();
+
+  @Schema(
     description = "A list (concatenated and separated) of geographic names less specific than the information captured in the dwc:locality term.",
     externalDocs = @ExternalDocumentation(
       description = "Darwin Core definition",
@@ -1757,6 +1764,17 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
 
   public void setMarineRegion(List<String> marineRegion) {
     this.marineRegion = marineRegion;
+  }
+
+  /**
+   * The identifiers of the Key Biodiversity Area (KBA) sites containing the occurrence.
+   */
+  public List<String> getKbaSiteId() {
+    return kbaSiteId;
+  }
+
+  public void setKbaSiteId(List<String> kbaSiteId) {
+    this.kbaSiteId = kbaSiteId;
   }
 
   @Nullable

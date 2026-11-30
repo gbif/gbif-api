@@ -289,6 +289,10 @@ public class EventSearchParameter implements SearchParameter, Serializable {
   public static final EventSearchParameter MARINE_REGION =
       new EventSearchParameter(OccurrenceSearchParameter.MARINE_REGION);
 
+  /** See @link {@link OccurrenceSearchParameter#KBA_SITE_ID} */
+  public static final EventSearchParameter KBA_SITE_ID =
+      new EventSearchParameter(OccurrenceSearchParameter.KBA_SITE_ID);
+
   /** See @link {@link OccurrenceSearchParameter#DWCA_EXTENSION} */
   public static final EventSearchParameter DWCA_EXTENSION =
       new EventSearchParameter(OccurrenceSearchParameter.DWCA_EXTENSION);
