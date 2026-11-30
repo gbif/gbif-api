@@ -285,6 +285,10 @@ public class EventSearchParameter implements SearchParameter, Serializable {
   public static final EventSearchParameter GADM_LEVEL_3_GID =
       new EventSearchParameter(OccurrenceSearchParameter.GADM_LEVEL_3_GID);
 
+  /** See @link {@link OccurrenceSearchParameter#MARINE_REGION} */
+  public static final EventSearchParameter MARINE_REGION =
+      new EventSearchParameter(OccurrenceSearchParameter.MARINE_REGION);
+
   /** See @link {@link OccurrenceSearchParameter#DWCA_EXTENSION} */
   public static final EventSearchParameter DWCA_EXTENSION =
       new EventSearchParameter(OccurrenceSearchParameter.DWCA_EXTENSION);

@@ -216,6 +216,10 @@ public class OccurrenceSearchRequest extends FacetedSearchRequest<OccurrenceSear
     addParameter(OccurrenceSearchParameter.GADM_LEVEL_3_GID, gadm3);
   }
 
+  public void addMarineRegionFilter(String marineRegion) {
+    addParameter(OccurrenceSearchParameter.MARINE_REGION, marineRegion);
+  }
+
   public void addGeologicalTimeFilter(String geologicalTimeConcept) {
     addParameter(OccurrenceSearchParameter.GEOLOGICAL_TIME, geologicalTimeConcept);
   }
