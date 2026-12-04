@@ -129,12 +129,14 @@ public class SimplePredicate<S extends SearchParameter> implements Predicate {
       return false;
     }
     SimplePredicate<S> that = (SimplePredicate<S>) o;
-    return key == that.key && Objects.equals(value, that.value) && matchCase == that.matchCase;
+    return key == that.key
+      && Objects.equals(value, that.value)
+      && Objects.equals(isMatchCase(), that.isMatchCase());
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, value, matchCase);
+    return Objects.hash(key, value, isMatchCase());
   }
 
   @Override
