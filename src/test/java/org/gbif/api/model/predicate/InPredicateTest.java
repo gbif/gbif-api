@@ -17,8 +17,12 @@ import org.gbif.api.model.occurrence.search.OccurrenceSearchParameter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import static org.hamcrest.CoreMatchers.both;
 import static org.hamcrest.CoreMatchers.equalTo;
@@ -124,5 +128,28 @@ public class InPredicateTest {
     assertThrows(
       NullPointerException.class,
       () -> new InPredicate<>(TEST_KEY, list, false));
+  }
+
+  @Test
+  public void testEqualsTreatsNullMatchCaseAsFalse() {
+    List<String> values = List.of("foo", "bar");
+    InPredicate<OccurrenceSearchParameter> nullMatchCase = new InPredicate<>(TEST_KEY, values, null);
+    InPredicate<OccurrenceSearchParameter> falseMatchCase =
+        new InPredicate<>(TEST_KEY, values, false);
+    InPredicate<OccurrenceSearchParameter> trueMatchCase = new InPredicate<>(TEST_KEY, values, true);
+
+    assertEquals(nullMatchCase, falseMatchCase);
+    assertEquals(falseMatchCase, nullMatchCase);
+    assertEquals(nullMatchCase.hashCode(), falseMatchCase.hashCode());
+    assertNotEquals(nullMatchCase, trueMatchCase);
+  }
+
+  @Test
+  public void testEqualsComparesChecklistKey() {
+    List<String> values = List.of("foo");
+
+    assertNotEquals(
+        new InPredicate<>(TEST_KEY, values, false, UUID.randomUUID()),
+        new InPredicate<>(TEST_KEY, values, false, UUID.randomUUID()));
   }
 }

@@ -15,6 +15,7 @@ package org.gbif.api.model.predicate;
 
 import org.gbif.api.model.common.search.SearchParameter;
 
+import java.util.Objects;
 import java.util.UUID;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -61,5 +62,15 @@ public class LikePredicate<S extends SearchParameter> extends SimplePredicate<S>
     if (!String.class.equals(key.type())) {
       throw new IllegalArgumentException("Like comparisons are only allowed for strings but not parameter " + key);
     }
+  }
+
+  @Override
+  public boolean equals(Object o) {
+    return super.equals(o) && Objects.equals(checklistKey, ((LikePredicate<?>) o).checklistKey);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(super.hashCode(), checklistKey);
   }
 }
