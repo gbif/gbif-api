@@ -15,7 +15,12 @@ package org.gbif.api.model.predicate;
 
 import org.gbif.api.model.occurrence.search.OccurrenceSearchParameter;
 
+import java.util.UUID;
+
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -46,5 +51,29 @@ public class LikePredicateTest {
   public void testValidConstructor() {
     new LikePredicate<>(OccurrenceSearchParameter.SCIENTIFIC_NAME, "Abies%", null);
     new LikePredicate<>(OccurrenceSearchParameter.CATALOG_NUMBER, "kew-%", null);
+  }
+
+  @Test
+  public void testEqualsTreatsNullMatchCaseAsFalse() {
+    LikePredicate<OccurrenceSearchParameter> nullMatchCase =
+        new LikePredicate<>(OccurrenceSearchParameter.CATALOG_NUMBER, "kew-%", null);
+    LikePredicate<OccurrenceSearchParameter> falseMatchCase =
+        new LikePredicate<>(OccurrenceSearchParameter.CATALOG_NUMBER, "kew-%", false);
+    LikePredicate<OccurrenceSearchParameter> trueMatchCase =
+        new LikePredicate<>(OccurrenceSearchParameter.CATALOG_NUMBER, "kew-%", true);
+
+    assertEquals(nullMatchCase, falseMatchCase);
+    assertEquals(falseMatchCase, nullMatchCase);
+    assertEquals(nullMatchCase.hashCode(), falseMatchCase.hashCode());
+    assertNotEquals(nullMatchCase, trueMatchCase);
+  }
+
+  @Test
+  public void testEqualsComparesChecklistKey() {
+    assertNotEquals(
+        new LikePredicate<>(
+            OccurrenceSearchParameter.SCIENTIFIC_NAME, "Abies%", UUID.randomUUID(), false),
+        new LikePredicate<>(
+            OccurrenceSearchParameter.SCIENTIFIC_NAME, "Abies%", UUID.randomUUID(), false));
   }
 }
