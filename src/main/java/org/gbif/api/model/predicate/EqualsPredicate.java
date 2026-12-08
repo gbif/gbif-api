@@ -13,6 +13,7 @@
  */
 package org.gbif.api.model.predicate;
 
+import org.gbif.api.annotation.Experimental;
 import org.gbif.api.model.common.search.SearchParameter;
 
 import java.util.Objects;
@@ -20,6 +21,7 @@ import java.util.StringJoiner;
 import java.util.UUID;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -39,8 +41,33 @@ public class EqualsPredicate<S extends SearchParameter> extends SimplePredicate<
   @Nullable
   private final UUID checklistKey;
 
+  @Schema(
+    description = "Flag to also match the DNA-assisted classifications of the occurrences, in addition to their " +
+      "regular classifications. It takes precedence over dnaAssistedChecklistKey."
+  )
+  @Experimental
+  @Nullable
+  private final Boolean useDnaAssistance;
+
+  @Schema(
+    description = "Specify the taxonomy whose DNA-assisted classifications are matched instead of the regular " +
+      "classifications. It is ignored when useDnaAssistance is true, since both classifications are matched then."
+  )
+  @Experimental
+  @Nullable
+  private final UUID dnaAssistedChecklistKey;
+
   public EqualsPredicate(S key, String value, Boolean matchCase) {
-    this(key, value, matchCase, null);
+    this(key, value, matchCase, null, null);
+  }
+
+  public EqualsPredicate(S key, String value, Boolean matchCase, UUID checklistKey) {
+    this(key, value, matchCase, checklistKey, null);
+  }
+
+  public EqualsPredicate(
+    S key, String value, Boolean matchCase, UUID checklistKey, Boolean useDnaAssistance) {
+    this(key, value, matchCase, checklistKey, useDnaAssistance, null);
   }
 
   @JsonCreator
@@ -48,24 +75,49 @@ public class EqualsPredicate<S extends SearchParameter> extends SimplePredicate<
     @JsonProperty("key") S key,
     @JsonProperty("value") String value,
     @Nullable @JsonProperty(value = "matchCase") Boolean matchCase,
-    @Nullable @JsonProperty(value = "checklistKey") UUID checklistKey
+    @Nullable @JsonProperty(value = "checklistKey") UUID checklistKey,
+    @Nullable @JsonProperty(value = "useDnaAssistance") Boolean useDnaAssistance,
+    @Nullable @JsonProperty(value = "dnaAssistedChecklistKey") UUID dnaAssistedChecklistKey
     ) {
     super(false, key, value, matchCase);
     this.checklistKey = checklistKey;
+    this.useDnaAssistance = useDnaAssistance;
+    this.dnaAssistedChecklistKey = dnaAssistedChecklistKey;
   }
 
   public UUID getChecklistKey() {
     return checklistKey;
   }
 
+  @Experimental
+  // not serialized when unset, so the JSON of the predicates without it doesn't change
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public Boolean getUseDnaAssistance() {
+    return useDnaAssistance;
+  }
+
+  @Experimental
+  @Nullable
+  // not serialized when unset, so the JSON of the predicates without it doesn't change
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public UUID getDnaAssistedChecklistKey() {
+    return dnaAssistedChecklistKey;
+  }
+
   @Override
   public boolean equals(Object o) {
-    return super.equals(o) && Objects.equals(checklistKey, ((EqualsPredicate<?>) o).checklistKey);
+    if (!super.equals(o)) {
+      return false;
+    }
+    EqualsPredicate<?> that = (EqualsPredicate<?>) o;
+    return Objects.equals(checklistKey, that.checklistKey)
+      && Objects.equals(useDnaAssistance, that.useDnaAssistance)
+      && Objects.equals(dnaAssistedChecklistKey, that.dnaAssistedChecklistKey);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(super.hashCode(), checklistKey);
+    return Objects.hash(super.hashCode(), checklistKey, useDnaAssistance, dnaAssistedChecklistKey);
   }
 
   @Override
@@ -75,6 +127,8 @@ public class EqualsPredicate<S extends SearchParameter> extends SimplePredicate<
       .add("value='" + getValue() + "'")
       .add("matchCase='" + this.isMatchCase() + "'")
       .add("checklistKey='" + checklistKey + "'")
+      .add("useDnaAssistance='" + useDnaAssistance + "'")
+      .add("dnaAssistedChecklistKey='" + dnaAssistedChecklistKey + "'")
       .toString();
   }
 }
