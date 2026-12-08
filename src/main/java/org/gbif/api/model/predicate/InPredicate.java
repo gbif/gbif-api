@@ -194,7 +194,7 @@ public class InPredicate<S extends SearchParameter> implements Predicate {
     InPredicate<S> that = (InPredicate<S>) o;
     return key == that.key
       && Objects.equals(values, that.values)
-      && matchCase == that.matchCase
+      && Objects.equals(isMatchCase(), that.isMatchCase())
       && Objects.equals(checklistKey, that.checklistKey)
       && Objects.equals(useDnaAssistance, that.useDnaAssistance)
       && Objects.equals(dnaAssistedChecklistKey, that.dnaAssistedChecklistKey);
@@ -202,7 +202,7 @@ public class InPredicate<S extends SearchParameter> implements Predicate {
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, values, matchCase, checklistKey, useDnaAssistance, dnaAssistedChecklistKey);
+    return Objects.hash(key, values, isMatchCase(), checklistKey, useDnaAssistance, dnaAssistedChecklistKey);
   }
 
   @Override

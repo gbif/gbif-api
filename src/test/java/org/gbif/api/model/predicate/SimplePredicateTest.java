@@ -19,6 +19,9 @@ import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+
 import static org.hamcrest.CoreMatchers.both;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.not;
@@ -187,5 +190,23 @@ public class SimplePredicateTest {
                 OccurrenceSearchParameter.GEOMETRY,
                 "POLYGON ((30 10, 10 20, 20 40, 40 40, 30 10))",
                 false));
+  }
+
+  @Test
+  public void testEqualsPredicateTreatsNullMatchCaseAsFalse() {
+    EqualsPredicate<OccurrenceSearchParameter> nullMatchCase =
+        new EqualsPredicate<>(OccurrenceSearchParameter.CATALOG_NUMBER, "abc", null);
+    EqualsPredicate<OccurrenceSearchParameter> falseMatchCase =
+        new EqualsPredicate<>(OccurrenceSearchParameter.CATALOG_NUMBER, "abc", false);
+    EqualsPredicate<OccurrenceSearchParameter> trueMatchCase =
+        new EqualsPredicate<>(OccurrenceSearchParameter.CATALOG_NUMBER, "abc", true);
+
+    assertEquals(nullMatchCase, falseMatchCase);
+    assertEquals(nullMatchCase.hashCode(), falseMatchCase.hashCode());
+    assertNotEquals(nullMatchCase, trueMatchCase);
+    assertNotEquals(
+        new EqualsPredicate<>(
+            OccurrenceSearchParameter.CATALOG_NUMBER, "abc", false, UUID.randomUUID()),
+        falseMatchCase);
   }
 }

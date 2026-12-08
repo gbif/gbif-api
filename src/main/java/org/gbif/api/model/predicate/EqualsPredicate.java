@@ -106,25 +106,18 @@ public class EqualsPredicate<S extends SearchParameter> extends SimplePredicate<
 
   @Override
   public boolean equals(Object o) {
-    if (this == o) {
-      return true;
-    }
-    if (o == null || getClass() != o.getClass()) {
+    if (!super.equals(o)) {
       return false;
     }
-    SimplePredicate<S> that = (SimplePredicate<S>) o;
-    return this.getKey() == that.getKey()
-      && Objects.equals(this.getValue(), that.getValue())
-      && this.isMatchCase() == that.isMatchCase()
-      && Objects.equals(this.checklistKey, ((EqualsPredicate<?>) o).checklistKey)
-      && Objects.equals(this.useDnaAssistance, ((EqualsPredicate<?>) o).useDnaAssistance)
-      && Objects.equals(this.dnaAssistedChecklistKey, ((EqualsPredicate<?>) o).dnaAssistedChecklistKey);
+    EqualsPredicate<?> that = (EqualsPredicate<?>) o;
+    return Objects.equals(checklistKey, that.checklistKey)
+      && Objects.equals(useDnaAssistance, that.useDnaAssistance)
+      && Objects.equals(dnaAssistedChecklistKey, that.dnaAssistedChecklistKey);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(getKey(), this.getValue(), this.isMatchCase(), checklistKey, useDnaAssistance,
-      dnaAssistedChecklistKey);
+    return Objects.hash(super.hashCode(), checklistKey, useDnaAssistance, dnaAssistedChecklistKey);
   }
 
   @Override
