@@ -197,7 +197,12 @@ public enum Extension {
   /**
    * @see <a href="http://rs.tdwg.org/dwc/terms/Occurrence">extension definition</a>
    */
-  OCCURRENCE("http://rs.tdwg.org/dwc/terms/Occurrence");
+  OCCURRENCE("http://rs.tdwg.org/dwc/terms/Occurrence"),
+
+  /**
+   * @see <a href="https://rs.gbif.org/sandbox/extension/gbif/1.0/phylogenetic_material_citation_2026-10-07.xml">extension definition</a>
+   */
+  PHYLOGENETIC_MATERIAL_CITATION("http://rs.gbif.org/terms/1.0/PhylogeneticMaterialCitation");
 
 
   private final String rowType;
@@ -256,6 +261,7 @@ public enum Extension {
     AVAILABLE_EXTENSION_MAP.put(DNA_DERIVED_DATA, "http://rs.gbif.org/extension/gbif/1.0/dna_derived_data_2024-07-11.xml");
     AVAILABLE_EXTENSION_MAP.put(HUMBOLDT, "http://rs.gbif.org/extension/eco/humboldt_2025-07-10.xml");
     AVAILABLE_EXTENSION_MAP.put(OCCURRENCE, "http://rs.gbif.org/core/dwc_occurrence.xml");
+    AVAILABLE_EXTENSION_MAP.put(PHYLOGENETIC_MATERIAL_CITATION, "https://rs.gbif.org/sandbox/extension/gbif/1.0/phylogenetic_material_citation_2026-10-07.xml");
 
     AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(MULTIMEDIA, "http://rs.gbif.org/extension/gbif/1.0/multimedia.xml");
     AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(HUMBOLDT, "http://rs.gbif.org/extension/eco/humboldt_2025-07-10.xml");
