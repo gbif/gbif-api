@@ -210,87 +210,93 @@
 <span class="source-line-no">197</span><span id="line-197">  /**</span>
 <span class="source-line-no">198</span><span id="line-198">   * @see &lt;a href="http://rs.tdwg.org/dwc/terms/Occurrence"&gt;extension definition&lt;/a&gt;</span>
 <span class="source-line-no">199</span><span id="line-199">   */</span>
-<span class="source-line-no">200</span><span id="line-200">  OCCURRENCE("http://rs.tdwg.org/dwc/terms/Occurrence");</span>
+<span class="source-line-no">200</span><span id="line-200">  OCCURRENCE("http://rs.tdwg.org/dwc/terms/Occurrence"),</span>
 <span class="source-line-no">201</span><span id="line-201"></span>
-<span class="source-line-no">202</span><span id="line-202"></span>
-<span class="source-line-no">203</span><span id="line-203">  private final String rowType;</span>
-<span class="source-line-no">204</span><span id="line-204"></span>
-<span class="source-line-no">205</span><span id="line-205">  /**</span>
-<span class="source-line-no">206</span><span id="line-206">   * @param rowType the case-insensitive row type uri for the extension</span>
-<span class="source-line-no">207</span><span id="line-207">   * @return the matching extension or null</span>
-<span class="source-line-no">208</span><span id="line-208">   */</span>
-<span class="source-line-no">209</span><span id="line-209">  public static Extension fromRowType(String rowType) {</span>
-<span class="source-line-no">210</span><span id="line-210">    if (StringUtils.isNotEmpty(rowType)) {</span>
-<span class="source-line-no">211</span><span id="line-211">      for (Extension extension : Extension.values()) {</span>
-<span class="source-line-no">212</span><span id="line-212">        if (rowType.equalsIgnoreCase(extension.getRowType())</span>
-<span class="source-line-no">213</span><span id="line-213">          || rowType.equalsIgnoreCase(extension.name().replaceAll("_", ""))) {</span>
-<span class="source-line-no">214</span><span id="line-214">          return extension;</span>
-<span class="source-line-no">215</span><span id="line-215">        }</span>
-<span class="source-line-no">216</span><span id="line-216">      }</span>
-<span class="source-line-no">217</span><span id="line-217">    }</span>
-<span class="source-line-no">218</span><span id="line-218">    return null;</span>
-<span class="source-line-no">219</span><span id="line-219">  }</span>
-<span class="source-line-no">220</span><span id="line-220"></span>
-<span class="source-line-no">221</span><span id="line-221">  Extension(String rowType) {</span>
-<span class="source-line-no">222</span><span id="line-222">    this.rowType = rowType;</span>
-<span class="source-line-no">223</span><span id="line-223">  }</span>
-<span class="source-line-no">224</span><span id="line-224"></span>
-<span class="source-line-no">225</span><span id="line-225">  public String getRowType() {</span>
-<span class="source-line-no">226</span><span id="line-226">    return rowType;</span>
-<span class="source-line-no">227</span><span id="line-227">  }</span>
-<span class="source-line-no">228</span><span id="line-228"></span>
-<span class="source-line-no">229</span><span id="line-229">  private static final Map&lt;Extension, String&gt; AVAILABLE_INTERPRETED_OCCURRENCE_EXTENSION_MAP = new EnumMap&lt;&gt;(Extension.class);</span>
-<span class="source-line-no">230</span><span id="line-230">  private static final Map&lt;Extension, String&gt; AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP = new EnumMap&lt;&gt;(Extension.class);</span>
-<span class="source-line-no">231</span><span id="line-231">  private static final Map&lt;Extension, String&gt; AVAILABLE_EXTENSION_MAP = new EnumMap&lt;&gt;(Extension.class);</span>
-<span class="source-line-no">232</span><span id="line-232"></span>
-<span class="source-line-no">233</span><span id="line-233">  static {</span>
-<span class="source-line-no">234</span><span id="line-234">    AVAILABLE_EXTENSION_MAP.put(AUDUBON, "http://rs.gbif.org/extension/ac/audubon_2020_10_06.xml");</span>
-<span class="source-line-no">235</span><span id="line-235">    AVAILABLE_EXTENSION_MAP.put(IMAGE, "http://rs.gbif.org/extension/gbif/1.0/images.xml");</span>
-<span class="source-line-no">236</span><span id="line-236">    AVAILABLE_EXTENSION_MAP.put(MULTIMEDIA, "http://rs.gbif.org/extension/gbif/1.0/multimedia.xml");</span>
-<span class="source-line-no">237</span><span id="line-237">    AVAILABLE_EXTENSION_MAP.put(MEASUREMENT_OR_FACT, "http://rs.gbif.org/extension/dwc/measurements_or_facts.xml");</span>
-<span class="source-line-no">238</span><span id="line-238">    AVAILABLE_EXTENSION_MAP.put(IDENTIFICATION, "http://rs.gbif.org/extension/dwc/identification.xml");</span>
-<span class="source-line-no">239</span><span id="line-239">    AVAILABLE_EXTENSION_MAP.put(RESOURCE_RELATIONSHIP, "http://rs.gbif.org/extension/dwc/resource_relation.xml");</span>
-<span class="source-line-no">240</span><span id="line-240">    AVAILABLE_EXTENSION_MAP.put(AMPLIFICATION, "http://rs.gbif.org/extension/ggbn/amplification.xml");</span>
-<span class="source-line-no">241</span><span id="line-241">    AVAILABLE_EXTENSION_MAP.put(CLONING, "http://rs.gbif.org/extension/ggbn/cloning.xml");</span>
-<span class="source-line-no">242</span><span id="line-242">    AVAILABLE_EXTENSION_MAP.put(GEL_IMAGE, "http://rs.gbif.org/extension/ggbn/gelimage.xml");</span>
-<span class="source-line-no">243</span><span id="line-243">    AVAILABLE_EXTENSION_MAP.put(LOAN, "http://rs.gbif.org/extension/ggbn/loan.xml");</span>
-<span class="source-line-no">244</span><span id="line-244">    AVAILABLE_EXTENSION_MAP.put(MATERIAL_SAMPLE, "http://rs.gbif.org/extension/ggbn/materialsample.xml");</span>
-<span class="source-line-no">245</span><span id="line-245">    AVAILABLE_EXTENSION_MAP.put(PERMIT, "http://rs.gbif.org/extension/ggbn/permit.xml");</span>
-<span class="source-line-no">246</span><span id="line-246">    AVAILABLE_EXTENSION_MAP.put(PREPARATION, "http://rs.gbif.org/extension/ggbn/preparation.xml");</span>
-<span class="source-line-no">247</span><span id="line-247">    AVAILABLE_EXTENSION_MAP.put(PRESERVATION, "http://rs.gbif.org/extension/ggbn/preservation.xml");</span>
-<span class="source-line-no">248</span><span id="line-248">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_MEASUREMENT_SCORE, "http://rs.gbif.org/extension/germplasm/MeasurementScore.xml");</span>
-<span class="source-line-no">249</span><span id="line-249">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_MEASUREMENT_TRAIT, "http://rs.gbif.org/extension/germplasm/MeasurementTrait.xml");</span>
-<span class="source-line-no">250</span><span id="line-250">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_MEASUREMENT_TRIAL, "http://rs.gbif.org/extension/germplasm/MeasurementTrial.xml");</span>
-<span class="source-line-no">251</span><span id="line-251">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_ACCESSION, "http://rs.gbif.org/extension/germplasm/GermplasmAccession.xml");</span>
-<span class="source-line-no">252</span><span id="line-252">    AVAILABLE_EXTENSION_MAP.put(EXTENDED_MEASUREMENT_OR_FACT, "http://rs.gbif.org/extension/obis/extended_measurement_or_fact.xml");</span>
-<span class="source-line-no">253</span><span id="line-253">    AVAILABLE_EXTENSION_MAP.put(CHRONOMETRIC_AGE, "http://rs.gbif.org/extension/dwc/ChronometricAge_2021-03-27.xml");</span>
-<span class="source-line-no">254</span><span id="line-254">    AVAILABLE_EXTENSION_MAP.put(REFERENCE, "http://rs.gbif.org/extension/gbif/1.0/references.xml");</span>
-<span class="source-line-no">255</span><span id="line-255">    AVAILABLE_EXTENSION_MAP.put(IDENTIFIER, "http://rs.gbif.org/extension/gbif/1.0/identifier.xml");</span>
-<span class="source-line-no">256</span><span id="line-256">    AVAILABLE_EXTENSION_MAP.put(DNA_DERIVED_DATA, "http://rs.gbif.org/extension/gbif/1.0/dna_derived_data_2024-07-11.xml");</span>
-<span class="source-line-no">257</span><span id="line-257">    AVAILABLE_EXTENSION_MAP.put(HUMBOLDT, "http://rs.gbif.org/extension/eco/humboldt_2025-07-10.xml");</span>
-<span class="source-line-no">258</span><span id="line-258">    AVAILABLE_EXTENSION_MAP.put(OCCURRENCE, "http://rs.gbif.org/core/dwc_occurrence.xml");</span>
-<span class="source-line-no">259</span><span id="line-259"></span>
-<span class="source-line-no">260</span><span id="line-260">    AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(MULTIMEDIA, "http://rs.gbif.org/extension/gbif/1.0/multimedia.xml");</span>
-<span class="source-line-no">261</span><span id="line-261">    AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(HUMBOLDT, "http://rs.gbif.org/extension/eco/humboldt_2025-07-10.xml");</span>
-<span class="source-line-no">262</span><span id="line-262">    AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(OCCURRENCE, "http://rs.gbif.org/core/dwc_occurrence.xml");</span>
-<span class="source-line-no">263</span><span id="line-263"></span>
-<span class="source-line-no">264</span><span id="line-264">    AVAILABLE_INTERPRETED_OCCURRENCE_EXTENSION_MAP.put(MULTIMEDIA, "http://rs.gbif.org/extension/gbif/1.0/multimedia.xml");</span>
-<span class="source-line-no">265</span><span id="line-265">  }</span>
-<span class="source-line-no">266</span><span id="line-266"></span>
-<span class="source-line-no">267</span><span id="line-267">  public static Map&lt;Extension, String&gt; availableExtensionResources() {</span>
-<span class="source-line-no">268</span><span id="line-268">    return AVAILABLE_EXTENSION_MAP;</span>
-<span class="source-line-no">269</span><span id="line-269">  }</span>
-<span class="source-line-no">270</span><span id="line-270"></span>
-<span class="source-line-no">271</span><span id="line-271">  public static Set&lt;Extension&gt; availableExtensions() {</span>
-<span class="source-line-no">272</span><span id="line-272">    return AVAILABLE_EXTENSION_MAP.keySet();</span>
-<span class="source-line-no">273</span><span id="line-273">  }</span>
-<span class="source-line-no">274</span><span id="line-274"></span>
-<span class="source-line-no">275</span><span id="line-275">  public static Set&lt;Extension&gt; availableInterpretedExtensions(DwcTerm coreTerm) {</span>
-<span class="source-line-no">276</span><span id="line-276">    return coreTerm == DwcTerm.Event</span>
-<span class="source-line-no">277</span><span id="line-277">        ? AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.keySet()</span>
-<span class="source-line-no">278</span><span id="line-278">        : AVAILABLE_INTERPRETED_OCCURRENCE_EXTENSION_MAP.keySet();</span>
+<span class="source-line-no">202</span><span id="line-202">  /**</span>
+<span class="source-line-no">203</span><span id="line-203">   * @see &lt;a href="https://rs.gbif.org/sandbox/extension/gbif/1.0/phylogenetic_material_citation_2026-10-07.xml"&gt;extension definition&lt;/a&gt;</span>
+<span class="source-line-no">204</span><span id="line-204">   */</span>
+<span class="source-line-no">205</span><span id="line-205">  PHYLOGENETIC_MATERIAL_CITATION("http://rs.gbif.org/terms/1.0/PhylogeneticMaterialCitation");</span>
+<span class="source-line-no">206</span><span id="line-206"></span>
+<span class="source-line-no">207</span><span id="line-207"></span>
+<span class="source-line-no">208</span><span id="line-208">  private final String rowType;</span>
+<span class="source-line-no">209</span><span id="line-209"></span>
+<span class="source-line-no">210</span><span id="line-210">  /**</span>
+<span class="source-line-no">211</span><span id="line-211">   * @param rowType the case-insensitive row type uri for the extension</span>
+<span class="source-line-no">212</span><span id="line-212">   * @return the matching extension or null</span>
+<span class="source-line-no">213</span><span id="line-213">   */</span>
+<span class="source-line-no">214</span><span id="line-214">  public static Extension fromRowType(String rowType) {</span>
+<span class="source-line-no">215</span><span id="line-215">    if (StringUtils.isNotEmpty(rowType)) {</span>
+<span class="source-line-no">216</span><span id="line-216">      for (Extension extension : Extension.values()) {</span>
+<span class="source-line-no">217</span><span id="line-217">        if (rowType.equalsIgnoreCase(extension.getRowType())</span>
+<span class="source-line-no">218</span><span id="line-218">          || rowType.equalsIgnoreCase(extension.name().replaceAll("_", ""))) {</span>
+<span class="source-line-no">219</span><span id="line-219">          return extension;</span>
+<span class="source-line-no">220</span><span id="line-220">        }</span>
+<span class="source-line-no">221</span><span id="line-221">      }</span>
+<span class="source-line-no">222</span><span id="line-222">    }</span>
+<span class="source-line-no">223</span><span id="line-223">    return null;</span>
+<span class="source-line-no">224</span><span id="line-224">  }</span>
+<span class="source-line-no">225</span><span id="line-225"></span>
+<span class="source-line-no">226</span><span id="line-226">  Extension(String rowType) {</span>
+<span class="source-line-no">227</span><span id="line-227">    this.rowType = rowType;</span>
+<span class="source-line-no">228</span><span id="line-228">  }</span>
+<span class="source-line-no">229</span><span id="line-229"></span>
+<span class="source-line-no">230</span><span id="line-230">  public String getRowType() {</span>
+<span class="source-line-no">231</span><span id="line-231">    return rowType;</span>
+<span class="source-line-no">232</span><span id="line-232">  }</span>
+<span class="source-line-no">233</span><span id="line-233"></span>
+<span class="source-line-no">234</span><span id="line-234">  private static final Map&lt;Extension, String&gt; AVAILABLE_INTERPRETED_OCCURRENCE_EXTENSION_MAP = new EnumMap&lt;&gt;(Extension.class);</span>
+<span class="source-line-no">235</span><span id="line-235">  private static final Map&lt;Extension, String&gt; AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP = new EnumMap&lt;&gt;(Extension.class);</span>
+<span class="source-line-no">236</span><span id="line-236">  private static final Map&lt;Extension, String&gt; AVAILABLE_EXTENSION_MAP = new EnumMap&lt;&gt;(Extension.class);</span>
+<span class="source-line-no">237</span><span id="line-237"></span>
+<span class="source-line-no">238</span><span id="line-238">  static {</span>
+<span class="source-line-no">239</span><span id="line-239">    AVAILABLE_EXTENSION_MAP.put(AUDUBON, "http://rs.gbif.org/extension/ac/audubon_2020_10_06.xml");</span>
+<span class="source-line-no">240</span><span id="line-240">    AVAILABLE_EXTENSION_MAP.put(IMAGE, "http://rs.gbif.org/extension/gbif/1.0/images.xml");</span>
+<span class="source-line-no">241</span><span id="line-241">    AVAILABLE_EXTENSION_MAP.put(MULTIMEDIA, "http://rs.gbif.org/extension/gbif/1.0/multimedia.xml");</span>
+<span class="source-line-no">242</span><span id="line-242">    AVAILABLE_EXTENSION_MAP.put(MEASUREMENT_OR_FACT, "http://rs.gbif.org/extension/dwc/measurements_or_facts.xml");</span>
+<span class="source-line-no">243</span><span id="line-243">    AVAILABLE_EXTENSION_MAP.put(IDENTIFICATION, "http://rs.gbif.org/extension/dwc/identification.xml");</span>
+<span class="source-line-no">244</span><span id="line-244">    AVAILABLE_EXTENSION_MAP.put(RESOURCE_RELATIONSHIP, "http://rs.gbif.org/extension/dwc/resource_relation.xml");</span>
+<span class="source-line-no">245</span><span id="line-245">    AVAILABLE_EXTENSION_MAP.put(AMPLIFICATION, "http://rs.gbif.org/extension/ggbn/amplification.xml");</span>
+<span class="source-line-no">246</span><span id="line-246">    AVAILABLE_EXTENSION_MAP.put(CLONING, "http://rs.gbif.org/extension/ggbn/cloning.xml");</span>
+<span class="source-line-no">247</span><span id="line-247">    AVAILABLE_EXTENSION_MAP.put(GEL_IMAGE, "http://rs.gbif.org/extension/ggbn/gelimage.xml");</span>
+<span class="source-line-no">248</span><span id="line-248">    AVAILABLE_EXTENSION_MAP.put(LOAN, "http://rs.gbif.org/extension/ggbn/loan.xml");</span>
+<span class="source-line-no">249</span><span id="line-249">    AVAILABLE_EXTENSION_MAP.put(MATERIAL_SAMPLE, "http://rs.gbif.org/extension/ggbn/materialsample.xml");</span>
+<span class="source-line-no">250</span><span id="line-250">    AVAILABLE_EXTENSION_MAP.put(PERMIT, "http://rs.gbif.org/extension/ggbn/permit.xml");</span>
+<span class="source-line-no">251</span><span id="line-251">    AVAILABLE_EXTENSION_MAP.put(PREPARATION, "http://rs.gbif.org/extension/ggbn/preparation.xml");</span>
+<span class="source-line-no">252</span><span id="line-252">    AVAILABLE_EXTENSION_MAP.put(PRESERVATION, "http://rs.gbif.org/extension/ggbn/preservation.xml");</span>
+<span class="source-line-no">253</span><span id="line-253">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_MEASUREMENT_SCORE, "http://rs.gbif.org/extension/germplasm/MeasurementScore.xml");</span>
+<span class="source-line-no">254</span><span id="line-254">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_MEASUREMENT_TRAIT, "http://rs.gbif.org/extension/germplasm/MeasurementTrait.xml");</span>
+<span class="source-line-no">255</span><span id="line-255">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_MEASUREMENT_TRIAL, "http://rs.gbif.org/extension/germplasm/MeasurementTrial.xml");</span>
+<span class="source-line-no">256</span><span id="line-256">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_ACCESSION, "http://rs.gbif.org/extension/germplasm/GermplasmAccession.xml");</span>
+<span class="source-line-no">257</span><span id="line-257">    AVAILABLE_EXTENSION_MAP.put(EXTENDED_MEASUREMENT_OR_FACT, "http://rs.gbif.org/extension/obis/extended_measurement_or_fact.xml");</span>
+<span class="source-line-no">258</span><span id="line-258">    AVAILABLE_EXTENSION_MAP.put(CHRONOMETRIC_AGE, "http://rs.gbif.org/extension/dwc/ChronometricAge_2021-03-27.xml");</span>
+<span class="source-line-no">259</span><span id="line-259">    AVAILABLE_EXTENSION_MAP.put(REFERENCE, "http://rs.gbif.org/extension/gbif/1.0/references.xml");</span>
+<span class="source-line-no">260</span><span id="line-260">    AVAILABLE_EXTENSION_MAP.put(IDENTIFIER, "http://rs.gbif.org/extension/gbif/1.0/identifier.xml");</span>
+<span class="source-line-no">261</span><span id="line-261">    AVAILABLE_EXTENSION_MAP.put(DNA_DERIVED_DATA, "http://rs.gbif.org/extension/gbif/1.0/dna_derived_data_2024-07-11.xml");</span>
+<span class="source-line-no">262</span><span id="line-262">    AVAILABLE_EXTENSION_MAP.put(HUMBOLDT, "http://rs.gbif.org/extension/eco/humboldt_2025-07-10.xml");</span>
+<span class="source-line-no">263</span><span id="line-263">    AVAILABLE_EXTENSION_MAP.put(OCCURRENCE, "http://rs.gbif.org/core/dwc_occurrence.xml");</span>
+<span class="source-line-no">264</span><span id="line-264">    AVAILABLE_EXTENSION_MAP.put(PHYLOGENETIC_MATERIAL_CITATION, "https://rs.gbif.org/sandbox/extension/gbif/1.0/phylogenetic_material_citation_2026-10-07.xml");</span>
+<span class="source-line-no">265</span><span id="line-265"></span>
+<span class="source-line-no">266</span><span id="line-266">    AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(MULTIMEDIA, "http://rs.gbif.org/extension/gbif/1.0/multimedia.xml");</span>
+<span class="source-line-no">267</span><span id="line-267">    AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(HUMBOLDT, "http://rs.gbif.org/extension/eco/humboldt_2025-07-10.xml");</span>
+<span class="source-line-no">268</span><span id="line-268">    AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(OCCURRENCE, "http://rs.gbif.org/core/dwc_occurrence.xml");</span>
+<span class="source-line-no">269</span><span id="line-269"></span>
+<span class="source-line-no">270</span><span id="line-270">    AVAILABLE_INTERPRETED_OCCURRENCE_EXTENSION_MAP.put(MULTIMEDIA, "http://rs.gbif.org/extension/gbif/1.0/multimedia.xml");</span>
+<span class="source-line-no">271</span><span id="line-271">  }</span>
+<span class="source-line-no">272</span><span id="line-272"></span>
+<span class="source-line-no">273</span><span id="line-273">  public static Map&lt;Extension, String&gt; availableExtensionResources() {</span>
+<span class="source-line-no">274</span><span id="line-274">    return AVAILABLE_EXTENSION_MAP;</span>
+<span class="source-line-no">275</span><span id="line-275">  }</span>
+<span class="source-line-no">276</span><span id="line-276"></span>
+<span class="source-line-no">277</span><span id="line-277">  public static Set&lt;Extension&gt; availableExtensions() {</span>
+<span class="source-line-no">278</span><span id="line-278">    return AVAILABLE_EXTENSION_MAP.keySet();</span>
 <span class="source-line-no">279</span><span id="line-279">  }</span>
-<span class="source-line-no">280</span><span id="line-280">}</span>
+<span class="source-line-no">280</span><span id="line-280"></span>
+<span class="source-line-no">281</span><span id="line-281">  public static Set&lt;Extension&gt; availableInterpretedExtensions(DwcTerm coreTerm) {</span>
+<span class="source-line-no">282</span><span id="line-282">    return coreTerm == DwcTerm.Event</span>
+<span class="source-line-no">283</span><span id="line-283">        ? AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.keySet()</span>
+<span class="source-line-no">284</span><span id="line-284">        : AVAILABLE_INTERPRETED_OCCURRENCE_EXTENSION_MAP.keySet();</span>
+<span class="source-line-no">285</span><span id="line-285">  }</span>
+<span class="source-line-no">286</span><span id="line-286">}</span>
 
 
 

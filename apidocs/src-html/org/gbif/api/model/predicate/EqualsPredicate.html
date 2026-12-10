@@ -73,34 +73,24 @@
 <span class="source-line-no">060</span><span id="line-60"></span>
 <span class="source-line-no">061</span><span id="line-61">  @Override</span>
 <span class="source-line-no">062</span><span id="line-62">  public boolean equals(Object o) {</span>
-<span class="source-line-no">063</span><span id="line-63">    if (this == o) {</span>
-<span class="source-line-no">064</span><span id="line-64">      return true;</span>
-<span class="source-line-no">065</span><span id="line-65">    }</span>
-<span class="source-line-no">066</span><span id="line-66">    if (o == null || getClass() != o.getClass()) {</span>
-<span class="source-line-no">067</span><span id="line-67">      return false;</span>
-<span class="source-line-no">068</span><span id="line-68">    }</span>
-<span class="source-line-no">069</span><span id="line-69">    SimplePredicate&lt;S&gt; that = (SimplePredicate&lt;S&gt;) o;</span>
-<span class="source-line-no">070</span><span id="line-70">    return this.getKey() == that.getKey()</span>
-<span class="source-line-no">071</span><span id="line-71">      &amp;&amp; Objects.equals(this.getValue(), that.getValue())</span>
-<span class="source-line-no">072</span><span id="line-72">      &amp;&amp; this.isMatchCase() == that.isMatchCase()</span>
-<span class="source-line-no">073</span><span id="line-73">      &amp;&amp; Objects.equals(this.checklistKey, ((EqualsPredicate&lt;?&gt;) o).checklistKey);</span>
-<span class="source-line-no">074</span><span id="line-74">  }</span>
-<span class="source-line-no">075</span><span id="line-75"></span>
-<span class="source-line-no">076</span><span id="line-76">  @Override</span>
-<span class="source-line-no">077</span><span id="line-77">  public int hashCode() {</span>
-<span class="source-line-no">078</span><span id="line-78">    return Objects.hash(getKey(), this.getValue(), this.isMatchCase(), checklistKey);</span>
+<span class="source-line-no">063</span><span id="line-63">    return super.equals(o) &amp;&amp; Objects.equals(checklistKey, ((EqualsPredicate&lt;?&gt;) o).checklistKey);</span>
+<span class="source-line-no">064</span><span id="line-64">  }</span>
+<span class="source-line-no">065</span><span id="line-65"></span>
+<span class="source-line-no">066</span><span id="line-66">  @Override</span>
+<span class="source-line-no">067</span><span id="line-67">  public int hashCode() {</span>
+<span class="source-line-no">068</span><span id="line-68">    return Objects.hash(super.hashCode(), checklistKey);</span>
+<span class="source-line-no">069</span><span id="line-69">  }</span>
+<span class="source-line-no">070</span><span id="line-70"></span>
+<span class="source-line-no">071</span><span id="line-71">  @Override</span>
+<span class="source-line-no">072</span><span id="line-72">  public String toString() {</span>
+<span class="source-line-no">073</span><span id="line-73">    return new StringJoiner(", ", this.getClass().getSimpleName() + "[", "]")</span>
+<span class="source-line-no">074</span><span id="line-74">      .add("key=" + getKey())</span>
+<span class="source-line-no">075</span><span id="line-75">      .add("value='" + getValue() + "'")</span>
+<span class="source-line-no">076</span><span id="line-76">      .add("matchCase='" + this.isMatchCase() + "'")</span>
+<span class="source-line-no">077</span><span id="line-77">      .add("checklistKey='" + checklistKey + "'")</span>
+<span class="source-line-no">078</span><span id="line-78">      .toString();</span>
 <span class="source-line-no">079</span><span id="line-79">  }</span>
-<span class="source-line-no">080</span><span id="line-80"></span>
-<span class="source-line-no">081</span><span id="line-81">  @Override</span>
-<span class="source-line-no">082</span><span id="line-82">  public String toString() {</span>
-<span class="source-line-no">083</span><span id="line-83">    return new StringJoiner(", ", this.getClass().getSimpleName() + "[", "]")</span>
-<span class="source-line-no">084</span><span id="line-84">      .add("key=" + getKey())</span>
-<span class="source-line-no">085</span><span id="line-85">      .add("value='" + getValue() + "'")</span>
-<span class="source-line-no">086</span><span id="line-86">      .add("matchCase='" + this.isMatchCase() + "'")</span>
-<span class="source-line-no">087</span><span id="line-87">      .add("checklistKey='" + checklistKey + "'")</span>
-<span class="source-line-no">088</span><span id="line-88">      .toString();</span>
-<span class="source-line-no">089</span><span id="line-89">  }</span>
-<span class="source-line-no">090</span><span id="line-90">}</span>
+<span class="source-line-no">080</span><span id="line-80">}</span>
 
 
 

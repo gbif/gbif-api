@@ -122,28 +122,30 @@ public class SimplePredicate&lt;S extends SearchParameter&gt; implements Predica
 
   @Override
   public boolean equals(Object o) {
-<span class="pc bpc" id="L125" title="1 of 2 branches missed.">    if (this == o) {</span>
-<span class="nc" id="L126">      return true;</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">    if (this == o) {</span>
+<span class="fc" id="L126">      return true;</span>
     }
-<span class="pc bpc" id="L128" title="2 of 4 branches missed.">    if (o == null || getClass() != o.getClass()) {</span>
-<span class="nc" id="L129">      return false;</span>
+<span class="pc bpc" id="L128" title="1 of 4 branches missed.">    if (o == null || getClass() != o.getClass()) {</span>
+<span class="fc" id="L129">      return false;</span>
     }
 <span class="fc" id="L131">    SimplePredicate&lt;S&gt; that = (SimplePredicate&lt;S&gt;) o;</span>
-<span class="pc bpc" id="L132" title="3 of 6 branches missed.">    return key == that.key &amp;&amp; Objects.equals(value, that.value) &amp;&amp; matchCase == that.matchCase;</span>
+<span class="pc bpc" id="L132" title="1 of 2 branches missed.">    return key == that.key</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">      &amp;&amp; Objects.equals(value, that.value)</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">      &amp;&amp; Objects.equals(isMatchCase(), that.isMatchCase());</span>
   }
 
   @Override
   public int hashCode() {
-<span class="nc" id="L137">    return Objects.hash(key, value, matchCase);</span>
+<span class="fc" id="L139">    return Objects.hash(key, value, isMatchCase());</span>
   }
 
   @Override
   public String toString() {
-<span class="nc" id="L142">    return new StringJoiner(&quot;, &quot;, this.getClass().getSimpleName() + &quot;[&quot;, &quot;]&quot;)</span>
-<span class="nc" id="L143">      .add(&quot;key=&quot; + key)</span>
-<span class="nc" id="L144">      .add(&quot;value='&quot; + value + &quot;'&quot;)</span>
-<span class="nc" id="L145">      .add(&quot;matchCase='&quot; + matchCase + &quot;'&quot;)</span>
-<span class="nc" id="L146">      .toString();</span>
+<span class="nc" id="L144">    return new StringJoiner(&quot;, &quot;, this.getClass().getSimpleName() + &quot;[&quot;, &quot;]&quot;)</span>
+<span class="nc" id="L145">      .add(&quot;key=&quot; + key)</span>
+<span class="nc" id="L146">      .add(&quot;value='&quot; + value + &quot;'&quot;)</span>
+<span class="nc" id="L147">      .add(&quot;matchCase='&quot; + matchCase + &quot;'&quot;)</span>
+<span class="nc" id="L148">      .toString();</span>
   }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

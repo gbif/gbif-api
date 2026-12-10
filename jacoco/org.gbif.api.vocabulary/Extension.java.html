@@ -197,7 +197,12 @@ public enum Extension {
   /**
    * @see &lt;a href=&quot;http://rs.tdwg.org/dwc/terms/Occurrence&quot;&gt;extension definition&lt;/a&gt;
    */
-<span class="fc" id="L200">  OCCURRENCE(&quot;http://rs.tdwg.org/dwc/terms/Occurrence&quot;);</span>
+<span class="fc" id="L200">  OCCURRENCE(&quot;http://rs.tdwg.org/dwc/terms/Occurrence&quot;),</span>
+
+  /**
+   * @see &lt;a href=&quot;https://rs.gbif.org/sandbox/extension/gbif/1.0/phylogenetic_material_citation_2026-10-07.xml&quot;&gt;extension definition&lt;/a&gt;
+   */
+<span class="fc" id="L205">  PHYLOGENETIC_MATERIAL_CITATION(&quot;http://rs.gbif.org/terms/1.0/PhylogeneticMaterialCitation&quot;);</span>
 
 
   private final String rowType;
@@ -207,75 +212,76 @@ public enum Extension {
    * @return the matching extension or null
    */
   public static Extension fromRowType(String rowType) {
-<span class="fc bfc" id="L210" title="All 2 branches covered.">    if (StringUtils.isNotEmpty(rowType)) {</span>
-<span class="fc bfc" id="L211" title="All 2 branches covered.">      for (Extension extension : Extension.values()) {</span>
-<span class="fc bfc" id="L212" title="All 2 branches covered.">        if (rowType.equalsIgnoreCase(extension.getRowType())</span>
-<span class="fc bfc" id="L213" title="All 2 branches covered.">          || rowType.equalsIgnoreCase(extension.name().replaceAll(&quot;_&quot;, &quot;&quot;))) {</span>
-<span class="fc" id="L214">          return extension;</span>
+<span class="fc bfc" id="L215" title="All 2 branches covered.">    if (StringUtils.isNotEmpty(rowType)) {</span>
+<span class="fc bfc" id="L216" title="All 2 branches covered.">      for (Extension extension : Extension.values()) {</span>
+<span class="fc bfc" id="L217" title="All 2 branches covered.">        if (rowType.equalsIgnoreCase(extension.getRowType())</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">          || rowType.equalsIgnoreCase(extension.name().replaceAll(&quot;_&quot;, &quot;&quot;))) {</span>
+<span class="fc" id="L219">          return extension;</span>
         }
       }
     }
-<span class="fc" id="L218">    return null;</span>
+<span class="fc" id="L223">    return null;</span>
   }
 
-<span class="fc" id="L221">  Extension(String rowType) {</span>
-<span class="fc" id="L222">    this.rowType = rowType;</span>
-<span class="fc" id="L223">  }</span>
+<span class="fc" id="L226">  Extension(String rowType) {</span>
+<span class="fc" id="L227">    this.rowType = rowType;</span>
+<span class="fc" id="L228">  }</span>
 
   public String getRowType() {
-<span class="fc" id="L226">    return rowType;</span>
+<span class="fc" id="L231">    return rowType;</span>
   }
 
-<span class="fc" id="L229">  private static final Map&lt;Extension, String&gt; AVAILABLE_INTERPRETED_OCCURRENCE_EXTENSION_MAP = new EnumMap&lt;&gt;(Extension.class);</span>
-<span class="fc" id="L230">  private static final Map&lt;Extension, String&gt; AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP = new EnumMap&lt;&gt;(Extension.class);</span>
-<span class="fc" id="L231">  private static final Map&lt;Extension, String&gt; AVAILABLE_EXTENSION_MAP = new EnumMap&lt;&gt;(Extension.class);</span>
+<span class="fc" id="L234">  private static final Map&lt;Extension, String&gt; AVAILABLE_INTERPRETED_OCCURRENCE_EXTENSION_MAP = new EnumMap&lt;&gt;(Extension.class);</span>
+<span class="fc" id="L235">  private static final Map&lt;Extension, String&gt; AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP = new EnumMap&lt;&gt;(Extension.class);</span>
+<span class="fc" id="L236">  private static final Map&lt;Extension, String&gt; AVAILABLE_EXTENSION_MAP = new EnumMap&lt;&gt;(Extension.class);</span>
 
   static {
-<span class="fc" id="L234">    AVAILABLE_EXTENSION_MAP.put(AUDUBON, &quot;http://rs.gbif.org/extension/ac/audubon_2020_10_06.xml&quot;);</span>
-<span class="fc" id="L235">    AVAILABLE_EXTENSION_MAP.put(IMAGE, &quot;http://rs.gbif.org/extension/gbif/1.0/images.xml&quot;);</span>
-<span class="fc" id="L236">    AVAILABLE_EXTENSION_MAP.put(MULTIMEDIA, &quot;http://rs.gbif.org/extension/gbif/1.0/multimedia.xml&quot;);</span>
-<span class="fc" id="L237">    AVAILABLE_EXTENSION_MAP.put(MEASUREMENT_OR_FACT, &quot;http://rs.gbif.org/extension/dwc/measurements_or_facts.xml&quot;);</span>
-<span class="fc" id="L238">    AVAILABLE_EXTENSION_MAP.put(IDENTIFICATION, &quot;http://rs.gbif.org/extension/dwc/identification.xml&quot;);</span>
-<span class="fc" id="L239">    AVAILABLE_EXTENSION_MAP.put(RESOURCE_RELATIONSHIP, &quot;http://rs.gbif.org/extension/dwc/resource_relation.xml&quot;);</span>
-<span class="fc" id="L240">    AVAILABLE_EXTENSION_MAP.put(AMPLIFICATION, &quot;http://rs.gbif.org/extension/ggbn/amplification.xml&quot;);</span>
-<span class="fc" id="L241">    AVAILABLE_EXTENSION_MAP.put(CLONING, &quot;http://rs.gbif.org/extension/ggbn/cloning.xml&quot;);</span>
-<span class="fc" id="L242">    AVAILABLE_EXTENSION_MAP.put(GEL_IMAGE, &quot;http://rs.gbif.org/extension/ggbn/gelimage.xml&quot;);</span>
-<span class="fc" id="L243">    AVAILABLE_EXTENSION_MAP.put(LOAN, &quot;http://rs.gbif.org/extension/ggbn/loan.xml&quot;);</span>
-<span class="fc" id="L244">    AVAILABLE_EXTENSION_MAP.put(MATERIAL_SAMPLE, &quot;http://rs.gbif.org/extension/ggbn/materialsample.xml&quot;);</span>
-<span class="fc" id="L245">    AVAILABLE_EXTENSION_MAP.put(PERMIT, &quot;http://rs.gbif.org/extension/ggbn/permit.xml&quot;);</span>
-<span class="fc" id="L246">    AVAILABLE_EXTENSION_MAP.put(PREPARATION, &quot;http://rs.gbif.org/extension/ggbn/preparation.xml&quot;);</span>
-<span class="fc" id="L247">    AVAILABLE_EXTENSION_MAP.put(PRESERVATION, &quot;http://rs.gbif.org/extension/ggbn/preservation.xml&quot;);</span>
-<span class="fc" id="L248">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_MEASUREMENT_SCORE, &quot;http://rs.gbif.org/extension/germplasm/MeasurementScore.xml&quot;);</span>
-<span class="fc" id="L249">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_MEASUREMENT_TRAIT, &quot;http://rs.gbif.org/extension/germplasm/MeasurementTrait.xml&quot;);</span>
-<span class="fc" id="L250">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_MEASUREMENT_TRIAL, &quot;http://rs.gbif.org/extension/germplasm/MeasurementTrial.xml&quot;);</span>
-<span class="fc" id="L251">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_ACCESSION, &quot;http://rs.gbif.org/extension/germplasm/GermplasmAccession.xml&quot;);</span>
-<span class="fc" id="L252">    AVAILABLE_EXTENSION_MAP.put(EXTENDED_MEASUREMENT_OR_FACT, &quot;http://rs.gbif.org/extension/obis/extended_measurement_or_fact.xml&quot;);</span>
-<span class="fc" id="L253">    AVAILABLE_EXTENSION_MAP.put(CHRONOMETRIC_AGE, &quot;http://rs.gbif.org/extension/dwc/ChronometricAge_2021-03-27.xml&quot;);</span>
-<span class="fc" id="L254">    AVAILABLE_EXTENSION_MAP.put(REFERENCE, &quot;http://rs.gbif.org/extension/gbif/1.0/references.xml&quot;);</span>
-<span class="fc" id="L255">    AVAILABLE_EXTENSION_MAP.put(IDENTIFIER, &quot;http://rs.gbif.org/extension/gbif/1.0/identifier.xml&quot;);</span>
-<span class="fc" id="L256">    AVAILABLE_EXTENSION_MAP.put(DNA_DERIVED_DATA, &quot;http://rs.gbif.org/extension/gbif/1.0/dna_derived_data_2024-07-11.xml&quot;);</span>
-<span class="fc" id="L257">    AVAILABLE_EXTENSION_MAP.put(HUMBOLDT, &quot;http://rs.gbif.org/extension/eco/humboldt_2025-07-10.xml&quot;);</span>
-<span class="fc" id="L258">    AVAILABLE_EXTENSION_MAP.put(OCCURRENCE, &quot;http://rs.gbif.org/core/dwc_occurrence.xml&quot;);</span>
+<span class="fc" id="L239">    AVAILABLE_EXTENSION_MAP.put(AUDUBON, &quot;http://rs.gbif.org/extension/ac/audubon_2020_10_06.xml&quot;);</span>
+<span class="fc" id="L240">    AVAILABLE_EXTENSION_MAP.put(IMAGE, &quot;http://rs.gbif.org/extension/gbif/1.0/images.xml&quot;);</span>
+<span class="fc" id="L241">    AVAILABLE_EXTENSION_MAP.put(MULTIMEDIA, &quot;http://rs.gbif.org/extension/gbif/1.0/multimedia.xml&quot;);</span>
+<span class="fc" id="L242">    AVAILABLE_EXTENSION_MAP.put(MEASUREMENT_OR_FACT, &quot;http://rs.gbif.org/extension/dwc/measurements_or_facts.xml&quot;);</span>
+<span class="fc" id="L243">    AVAILABLE_EXTENSION_MAP.put(IDENTIFICATION, &quot;http://rs.gbif.org/extension/dwc/identification.xml&quot;);</span>
+<span class="fc" id="L244">    AVAILABLE_EXTENSION_MAP.put(RESOURCE_RELATIONSHIP, &quot;http://rs.gbif.org/extension/dwc/resource_relation.xml&quot;);</span>
+<span class="fc" id="L245">    AVAILABLE_EXTENSION_MAP.put(AMPLIFICATION, &quot;http://rs.gbif.org/extension/ggbn/amplification.xml&quot;);</span>
+<span class="fc" id="L246">    AVAILABLE_EXTENSION_MAP.put(CLONING, &quot;http://rs.gbif.org/extension/ggbn/cloning.xml&quot;);</span>
+<span class="fc" id="L247">    AVAILABLE_EXTENSION_MAP.put(GEL_IMAGE, &quot;http://rs.gbif.org/extension/ggbn/gelimage.xml&quot;);</span>
+<span class="fc" id="L248">    AVAILABLE_EXTENSION_MAP.put(LOAN, &quot;http://rs.gbif.org/extension/ggbn/loan.xml&quot;);</span>
+<span class="fc" id="L249">    AVAILABLE_EXTENSION_MAP.put(MATERIAL_SAMPLE, &quot;http://rs.gbif.org/extension/ggbn/materialsample.xml&quot;);</span>
+<span class="fc" id="L250">    AVAILABLE_EXTENSION_MAP.put(PERMIT, &quot;http://rs.gbif.org/extension/ggbn/permit.xml&quot;);</span>
+<span class="fc" id="L251">    AVAILABLE_EXTENSION_MAP.put(PREPARATION, &quot;http://rs.gbif.org/extension/ggbn/preparation.xml&quot;);</span>
+<span class="fc" id="L252">    AVAILABLE_EXTENSION_MAP.put(PRESERVATION, &quot;http://rs.gbif.org/extension/ggbn/preservation.xml&quot;);</span>
+<span class="fc" id="L253">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_MEASUREMENT_SCORE, &quot;http://rs.gbif.org/extension/germplasm/MeasurementScore.xml&quot;);</span>
+<span class="fc" id="L254">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_MEASUREMENT_TRAIT, &quot;http://rs.gbif.org/extension/germplasm/MeasurementTrait.xml&quot;);</span>
+<span class="fc" id="L255">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_MEASUREMENT_TRIAL, &quot;http://rs.gbif.org/extension/germplasm/MeasurementTrial.xml&quot;);</span>
+<span class="fc" id="L256">    AVAILABLE_EXTENSION_MAP.put(GERMPLASM_ACCESSION, &quot;http://rs.gbif.org/extension/germplasm/GermplasmAccession.xml&quot;);</span>
+<span class="fc" id="L257">    AVAILABLE_EXTENSION_MAP.put(EXTENDED_MEASUREMENT_OR_FACT, &quot;http://rs.gbif.org/extension/obis/extended_measurement_or_fact.xml&quot;);</span>
+<span class="fc" id="L258">    AVAILABLE_EXTENSION_MAP.put(CHRONOMETRIC_AGE, &quot;http://rs.gbif.org/extension/dwc/ChronometricAge_2021-03-27.xml&quot;);</span>
+<span class="fc" id="L259">    AVAILABLE_EXTENSION_MAP.put(REFERENCE, &quot;http://rs.gbif.org/extension/gbif/1.0/references.xml&quot;);</span>
+<span class="fc" id="L260">    AVAILABLE_EXTENSION_MAP.put(IDENTIFIER, &quot;http://rs.gbif.org/extension/gbif/1.0/identifier.xml&quot;);</span>
+<span class="fc" id="L261">    AVAILABLE_EXTENSION_MAP.put(DNA_DERIVED_DATA, &quot;http://rs.gbif.org/extension/gbif/1.0/dna_derived_data_2024-07-11.xml&quot;);</span>
+<span class="fc" id="L262">    AVAILABLE_EXTENSION_MAP.put(HUMBOLDT, &quot;http://rs.gbif.org/extension/eco/humboldt_2025-07-10.xml&quot;);</span>
+<span class="fc" id="L263">    AVAILABLE_EXTENSION_MAP.put(OCCURRENCE, &quot;http://rs.gbif.org/core/dwc_occurrence.xml&quot;);</span>
+<span class="fc" id="L264">    AVAILABLE_EXTENSION_MAP.put(PHYLOGENETIC_MATERIAL_CITATION, &quot;https://rs.gbif.org/sandbox/extension/gbif/1.0/phylogenetic_material_citation_2026-10-07.xml&quot;);</span>
 
-<span class="fc" id="L260">    AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(MULTIMEDIA, &quot;http://rs.gbif.org/extension/gbif/1.0/multimedia.xml&quot;);</span>
-<span class="fc" id="L261">    AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(HUMBOLDT, &quot;http://rs.gbif.org/extension/eco/humboldt_2025-07-10.xml&quot;);</span>
-<span class="fc" id="L262">    AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(OCCURRENCE, &quot;http://rs.gbif.org/core/dwc_occurrence.xml&quot;);</span>
+<span class="fc" id="L266">    AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(MULTIMEDIA, &quot;http://rs.gbif.org/extension/gbif/1.0/multimedia.xml&quot;);</span>
+<span class="fc" id="L267">    AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(HUMBOLDT, &quot;http://rs.gbif.org/extension/eco/humboldt_2025-07-10.xml&quot;);</span>
+<span class="fc" id="L268">    AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.put(OCCURRENCE, &quot;http://rs.gbif.org/core/dwc_occurrence.xml&quot;);</span>
 
-<span class="fc" id="L264">    AVAILABLE_INTERPRETED_OCCURRENCE_EXTENSION_MAP.put(MULTIMEDIA, &quot;http://rs.gbif.org/extension/gbif/1.0/multimedia.xml&quot;);</span>
-<span class="fc" id="L265">  }</span>
+<span class="fc" id="L270">    AVAILABLE_INTERPRETED_OCCURRENCE_EXTENSION_MAP.put(MULTIMEDIA, &quot;http://rs.gbif.org/extension/gbif/1.0/multimedia.xml&quot;);</span>
+<span class="fc" id="L271">  }</span>
 
   public static Map&lt;Extension, String&gt; availableExtensionResources() {
-<span class="nc" id="L268">    return AVAILABLE_EXTENSION_MAP;</span>
+<span class="nc" id="L274">    return AVAILABLE_EXTENSION_MAP;</span>
   }
 
   public static Set&lt;Extension&gt; availableExtensions() {
-<span class="fc" id="L272">    return AVAILABLE_EXTENSION_MAP.keySet();</span>
+<span class="fc" id="L278">    return AVAILABLE_EXTENSION_MAP.keySet();</span>
   }
 
   public static Set&lt;Extension&gt; availableInterpretedExtensions(DwcTerm coreTerm) {
-<span class="nc bnc" id="L276" title="All 2 branches missed.">    return coreTerm == DwcTerm.Event</span>
-<span class="nc" id="L277">        ? AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.keySet()</span>
-<span class="nc" id="L278">        : AVAILABLE_INTERPRETED_OCCURRENCE_EXTENSION_MAP.keySet();</span>
+<span class="nc bnc" id="L282" title="All 2 branches missed.">    return coreTerm == DwcTerm.Event</span>
+<span class="nc" id="L283">        ? AVAILABLE_INTERPRETED_EVENTS_EXTENSION_MAP.keySet()</span>
+<span class="nc" id="L284">        : AVAILABLE_INTERPRETED_OCCURRENCE_EXTENSION_MAP.keySet();</span>
   }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

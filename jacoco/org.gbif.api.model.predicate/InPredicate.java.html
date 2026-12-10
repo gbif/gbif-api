@@ -115,7 +115,7 @@ public class InPredicate&lt;S extends SearchParameter&gt; implements Predicate {
    */
   @JsonIgnore
   public Boolean isMatchCase() {
-<span class="nc" id="L118">    return Optional.ofNullable(matchCase).orElse(Boolean.FALSE);</span>
+<span class="fc" id="L118">    return Optional.ofNullable(matchCase).orElse(Boolean.FALSE);</span>
   }
 
   @JsonProperty(&quot;matchCase&quot;)
@@ -137,14 +137,14 @@ public class InPredicate&lt;S extends SearchParameter&gt; implements Predicate {
     }
 <span class="fc" id="L138">    InPredicate&lt;S&gt; that = (InPredicate&lt;S&gt;) o;</span>
 <span class="pc bpc" id="L139" title="1 of 2 branches missed.">    return key == that.key</span>
-<span class="pc bpc" id="L140" title="1 of 4 branches missed.">      &amp;&amp; Objects.equals(values, that.values)</span>
-      &amp;&amp; matchCase == that.matchCase
-<span class="pc bpc" id="L142" title="1 of 2 branches missed.">      &amp;&amp; Objects.equals(checklistKey, that.checklistKey);</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">      &amp;&amp; Objects.equals(values, that.values)</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">      &amp;&amp; Objects.equals(isMatchCase(), that.isMatchCase())</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">      &amp;&amp; Objects.equals(checklistKey, that.checklistKey);</span>
   }
 
   @Override
   public int hashCode() {
-<span class="fc" id="L147">    return Objects.hash(key, values, matchCase, checklistKey);</span>
+<span class="fc" id="L147">    return Objects.hash(key, values, isMatchCase(), checklistKey);</span>
   }
 
   @Override
