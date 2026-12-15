@@ -578,6 +578,21 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   private Double distanceFromCentroidInMeters;
 
   @Schema(
+    description = "Identifiers (MRGIDs) of the [Marine Regions](https://www.marineregions.org/) containing the occurrence, " +
+      "from the Exclusive Economic Zone (EEZ), International Hydrographic Organization (IHO) sea area and " +
+      "Large Marine Ecosystem (LME) layers.\n\n" +
+      "This value is applied by GBIF's processing based on the coordinates of the occurrence."
+  )
+  private List<String> marineRegionID = new ArrayList<>();
+
+  @Schema(
+    description = "Identifiers of the [Key Biodiversity Area](https://www.keybiodiversityareas.org/) (KBA) sites " +
+      "containing the occurrence.\n\n" +
+      "This value is applied by GBIF's processing based on the coordinates of the occurrence."
+  )
+  private List<String> kbaSiteID = new ArrayList<>();
+
+  @Schema(
     description = "A list (concatenated and separated) of geographic names less specific than the information captured in the dwc:locality term.",
     externalDocs = @ExternalDocumentation(
       description = "Darwin Core definition",
@@ -1738,6 +1753,28 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
 
   public void setDistanceFromCentroidInMeters(Double distanceFromCentroidInMeters) {
     this.distanceFromCentroidInMeters = distanceFromCentroidInMeters;
+  }
+
+  /**
+   * The identifiers (MRGIDs) of the Marine Regions (EEZ, IHO and LME) containing the occurrence.
+   */
+  public List<String> getMarineRegionID() {
+    return marineRegionID;
+  }
+
+  public void setMarineRegionID(List<String> marineRegionID) {
+    this.marineRegionID = marineRegionID;
+  }
+
+  /**
+   * The identifiers of the Key Biodiversity Area (KBA) sites containing the occurrence.
+   */
+  public List<String> getKbaSiteID() {
+    return kbaSiteID;
+  }
+
+  public void setKbaSiteID(List<String> kbaSiteID) {
+    this.kbaSiteID = kbaSiteID;
   }
 
   @Nullable

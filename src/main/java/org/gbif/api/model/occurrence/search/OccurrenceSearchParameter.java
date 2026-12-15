@@ -660,6 +660,17 @@ public class OccurrenceSearchParameter implements SearchParameter, Serializable 
   public final static OccurrenceSearchParameter GADM_LEVEL_3_GID = new OccurrenceSearchParameter("GADM_LEVEL_3_GID", String.class, ALPHANUMERIC_UNDERSCORE_DOT);
 
   /**
+   * A <a href="https://www.marineregions.org/">Marine Regions</a> identifier (MRGID) of an Exclusive Economic Zone
+   * (EEZ), International Hydrographic Organization (IHO) sea area or Large Marine Ecosystem (LME).
+   */
+  public final static OccurrenceSearchParameter MARINE_REGION_ID = new OccurrenceSearchParameter("MARINE_REGION_ID", String.class, ALPHANUMERIC);
+
+  /**
+   * A <a href="https://www.keybiodiversityareas.org/">Key Biodiversity Area</a> (KBA) site identifier.
+   */
+  public final static OccurrenceSearchParameter KBA_SITE_ID = new OccurrenceSearchParameter("KBA_SITE_ID", String.class, ALPHANUMERIC);
+
+  /**
    * The life stage of an occurrence.
    */
   public final static OccurrenceSearchParameter   LIFE_STAGE = new OccurrenceSearchParameter("LIFE_STAGE", String.class, ALPHABETIC);
