@@ -32,11 +32,14 @@ pipeline {
         script {
           // Branch-qualified version is workspace-only and is never committed.
           // Example: feature/foo -> 0.0.7-FEATURE-FOO-SNAPSHOT
+          // For PR builds BRANCH_NAME is "PR-<n>", so use the PR's source branch (CHANGE_BRANCH)
+          // instead, so a PR and its branch publish the same version.
           if (env.BRANCH_NAME != 'dev' && env.BRANCH_NAME != 'master' && !params.RELEASE) {
-            def suffix = env.BRANCH_NAME.replaceAll('[^a-zA-Z0-9.-]', '-').toUpperCase()
+            def sourceBranch = env.CHANGE_BRANCH ?: env.BRANCH_NAME
+            def suffix = sourceBranch.replaceAll('[^a-zA-Z0-9.-]', '-').toUpperCase()
 
             if (!suffix?.trim()) {
-              error("Could not derive a valid version suffix from branch '${env.BRANCH_NAME}'")
+              error("Could not derive a valid version suffix from branch '${sourceBranch}'")
             }
 
             sh """
