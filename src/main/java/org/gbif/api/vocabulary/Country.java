@@ -47,7 +47,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
  *
  * <p>All unused user assigned codes (e.g. XX and QS) are mapped to the single enum USER_DEFINED.
  *
- * <p>Titles are taken from the ISO standard short name in all cases.
+ * <p>Titles are taken from the ISO standard lower-case short name, with "the" removed.
  *
  * <p>GBIF Regions are based on <a href="https://www.nature.com/articles/sdata20167/figures/1">IPBES regions</a>,
  * also <a href="https://doi.org/10.5281/zenodo.3928281">available as a CSV list</a>.
@@ -340,7 +340,7 @@ public enum Country {
   /**
    * Congo, Democratic Republic of the.
    */
-  CONGO_DEMOCRATIC_REPUBLIC("CD", "COD", 180, "Congo, Democratic Republic of the", GbifRegion.AFRICA),
+  CONGO_DEMOCRATIC_REPUBLIC("CD", "COD", 180, "Congo (Democratic Republic of the)", GbifRegion.AFRICA),
 
   /**
    * Congo, Republic of the.
@@ -678,9 +678,9 @@ public enum Country {
   KOREA_NORTH("KP", "PRK", 408, "Korea (Democratic People’s Republic of)", GbifRegion.ASIA),
 
   /**
-   * Korea, Republic of.
+   * Korea (Republic of).
    */
-  KOREA_SOUTH("KR", "KOR", 410, "Korea, Republic of", GbifRegion.ASIA),
+  KOREA_SOUTH("KR", "KOR", 410, "Korea (Republic of)", GbifRegion.ASIA),
 
   /**
    * Kuwait.
@@ -813,9 +813,9 @@ public enum Country {
   MICRONESIA("FM", "FSM", 583, "Micronesia (Federated States of)", GbifRegion.OCEANIA),
 
   /**
-   * Moldova, Republic of.
+   * Moldova (Republic of).
    */
-  MOLDOVA("MD", "MDA", 498, "Moldova, Republic of", GbifRegion.EUROPE),
+  MOLDOVA("MD", "MDA", 498, "Moldova (Republic of)", GbifRegion.EUROPE),
 
   /**
    * Monaco.
@@ -858,9 +858,9 @@ public enum Country {
   NAMIBIA("NA", "NAM", 516, "Namibia", GbifRegion.AFRICA),
 
   /**
-   * Nauru.
+   * Naoero (was Nauru)
    */
-  NAURU("NR", "NRU", 520, "Nauru", GbifRegion.OCEANIA),
+  NAURU("NR", "NRU", 520, "Naoero", GbifRegion.OCEANIA),
 
   /**
    * Nepal.
@@ -870,7 +870,7 @@ public enum Country {
   /**
    * Netherlands.
    */
-  NETHERLANDS("NL", "NLD", 528, "Netherlands", GbifRegion.EUROPE),
+  NETHERLANDS("NL", "NLD", 528, "Netherlands (Kingdom of the)", GbifRegion.EUROPE),
 
   /**
    * New Caledonia.
@@ -1153,7 +1153,7 @@ public enum Country {
   SVALBARD_JAN_MAYEN("SJ", "SJM", 744, "Svalbard and Jan Mayen", GbifRegion.EUROPE),
 
   /**
-   * Swaziland.
+   * Eswatini (was Swaziland).
    */
   SWAZILAND("SZ", "SWZ", 748, "Eswatini", GbifRegion.AFRICA),
 
@@ -1308,7 +1308,7 @@ public enum Country {
   /**
    * Virgin Islands, (U.S.).
    */
-  VIRGIN_ISLANDS("VI", "VIR", 850, "Virgin Islands (U.S.)", GbifRegion.LATIN_AMERICA),
+  VIRGIN_ISLANDS("VI", "VIR", 850, "Virgin Islands (US)", GbifRegion.LATIN_AMERICA),
 
   /**
    * Wallis and Futuna.
