@@ -296,52 +296,53 @@
 <span class="source-line-no">283</span><span id="line-283">    "GADM_LEVEL_1_GID",</span>
 <span class="source-line-no">284</span><span id="line-284">    "GADM_LEVEL_2_GID",</span>
 <span class="source-line-no">285</span><span id="line-285">    "GADM_LEVEL_3_GID",</span>
-<span class="source-line-no">286</span><span id="line-286">    "IUCN_RED_LIST_CATEGORY",</span>
-<span class="source-line-no">287</span><span id="line-287">    "TAXONOMIC_ISSUE",</span>
-<span class="source-line-no">288</span><span id="line-288">    "ENVIRONMENTS",</span>
-<span class="source-line-no">289</span><span id="line-289">    "HUMBOLDT_TARGET_TAXONOMIC_SCOPE_TAXON_KEY",</span>
-<span class="source-line-no">290</span><span id="line-290">    "HUMBOLDT_TARGET_TAXONOMIC_SCOPE_USAGE_KEY",</span>
-<span class="source-line-no">291</span><span id="line-291">    "HUMBOLDT_TARGET_TAXONOMIC_SCOPE_ACCEPTED_USAGE_KEY",</span>
-<span class="source-line-no">292</span><span id="line-292">    "HUMBOLDT_TARGET_TAXONOMIC_SCOPE_IUCN_RED_LIST_CATEGORY",</span>
-<span class="source-line-no">293</span><span id="line-293">    "HUMBOLDT_TARGET_TAXONOMIC_SCOPE_ENVIRONMENTS"</span>
-<span class="source-line-no">294</span><span id="line-294">  })</span>
-<span class="source-line-no">295</span><span id="line-295">  public void testRestrictedParametersRejectInjection(String name) {</span>
-<span class="source-line-no">296</span><span id="line-296">    List&lt;SearchParameter&gt; parameters = parametersNamed(name);</span>
-<span class="source-line-no">297</span><span id="line-297">    assertFalse(parameters.isEmpty(), "No occurrence or event search parameter named " + name);</span>
-<span class="source-line-no">298</span><span id="line-298"></span>
-<span class="source-line-no">299</span><span id="line-299">    for (SearchParameter parameter : parameters) {</span>
-<span class="source-line-no">300</span><span id="line-300">      assertThrows(</span>
-<span class="source-line-no">301</span><span id="line-301">        IllegalArgumentException.class,</span>
-<span class="source-line-no">302</span><span id="line-302">        () -&gt; SearchTypeValidator.validate(parameter, "'"),</span>
-<span class="source-line-no">303</span><span id="line-303">        "Value ' should be invalid for " + parameter.getClass().getSimpleName() + "." + name);</span>
-<span class="source-line-no">304</span><span id="line-304">    }</span>
-<span class="source-line-no">305</span><span id="line-305">  }</span>
-<span class="source-line-no">306</span><span id="line-306"></span>
-<span class="source-line-no">307</span><span id="line-307">  private static List&lt;SearchParameter&gt; parametersNamed(String name) {</span>
-<span class="source-line-no">308</span><span id="line-308">    return Stream.concat(</span>
-<span class="source-line-no">309</span><span id="line-309">        Stream.of(OccurrenceSearchParameter.values()),</span>
-<span class="source-line-no">310</span><span id="line-310">        Stream.of(EventSearchParameter.values()))</span>
-<span class="source-line-no">311</span><span id="line-311">      .filter(p -&gt; name.equals(p.name()))</span>
-<span class="source-line-no">312</span><span id="line-312">      .filter(p -&gt; String.class.equals(p.type()))</span>
-<span class="source-line-no">313</span><span id="line-313">      .collect(Collectors.toList());</span>
-<span class="source-line-no">314</span><span id="line-314">  }</span>
-<span class="source-line-no">315</span><span id="line-315"></span>
-<span class="source-line-no">316</span><span id="line-316">  /**</span>
-<span class="source-line-no">317</span><span id="line-317">   * Mock implementation of SearchParameter that used a {@link Temporal}.</span>
-<span class="source-line-no">318</span><span id="line-318">   */</span>
-<span class="source-line-no">319</span><span id="line-319">  private enum SearchLocalDateTime implements SearchParameter {</span>
-<span class="source-line-no">320</span><span id="line-320">    SEARCH_LOCAL_DATE_TIME;</span>
-<span class="source-line-no">321</span><span id="line-321">    @Override</span>
-<span class="source-line-no">322</span><span id="line-322">    public Class&lt;?&gt; type() {</span>
-<span class="source-line-no">323</span><span id="line-323">      return LocalDateTime.class;</span>
-<span class="source-line-no">324</span><span id="line-324">    }</span>
-<span class="source-line-no">325</span><span id="line-325"></span>
-<span class="source-line-no">326</span><span id="line-326">    @Override</span>
-<span class="source-line-no">327</span><span id="line-327">    public SearchParameterFormat format() {</span>
-<span class="source-line-no">328</span><span id="line-328">      return null;</span>
-<span class="source-line-no">329</span><span id="line-329">    }</span>
-<span class="source-line-no">330</span><span id="line-330">  }</span>
-<span class="source-line-no">331</span><span id="line-331">}</span>
+<span class="source-line-no">286</span><span id="line-286">    "KBA_SITE_ID",</span>
+<span class="source-line-no">287</span><span id="line-287">    "IUCN_RED_LIST_CATEGORY",</span>
+<span class="source-line-no">288</span><span id="line-288">    "TAXONOMIC_ISSUE",</span>
+<span class="source-line-no">289</span><span id="line-289">    "ENVIRONMENTS",</span>
+<span class="source-line-no">290</span><span id="line-290">    "HUMBOLDT_TARGET_TAXONOMIC_SCOPE_TAXON_KEY",</span>
+<span class="source-line-no">291</span><span id="line-291">    "HUMBOLDT_TARGET_TAXONOMIC_SCOPE_USAGE_KEY",</span>
+<span class="source-line-no">292</span><span id="line-292">    "HUMBOLDT_TARGET_TAXONOMIC_SCOPE_ACCEPTED_USAGE_KEY",</span>
+<span class="source-line-no">293</span><span id="line-293">    "HUMBOLDT_TARGET_TAXONOMIC_SCOPE_IUCN_RED_LIST_CATEGORY",</span>
+<span class="source-line-no">294</span><span id="line-294">    "HUMBOLDT_TARGET_TAXONOMIC_SCOPE_ENVIRONMENTS"</span>
+<span class="source-line-no">295</span><span id="line-295">  })</span>
+<span class="source-line-no">296</span><span id="line-296">  public void testRestrictedParametersRejectInjection(String name) {</span>
+<span class="source-line-no">297</span><span id="line-297">    List&lt;SearchParameter&gt; parameters = parametersNamed(name);</span>
+<span class="source-line-no">298</span><span id="line-298">    assertFalse(parameters.isEmpty(), "No occurrence or event search parameter named " + name);</span>
+<span class="source-line-no">299</span><span id="line-299"></span>
+<span class="source-line-no">300</span><span id="line-300">    for (SearchParameter parameter : parameters) {</span>
+<span class="source-line-no">301</span><span id="line-301">      assertThrows(</span>
+<span class="source-line-no">302</span><span id="line-302">        IllegalArgumentException.class,</span>
+<span class="source-line-no">303</span><span id="line-303">        () -&gt; SearchTypeValidator.validate(parameter, "'"),</span>
+<span class="source-line-no">304</span><span id="line-304">        "Value ' should be invalid for " + parameter.getClass().getSimpleName() + "." + name);</span>
+<span class="source-line-no">305</span><span id="line-305">    }</span>
+<span class="source-line-no">306</span><span id="line-306">  }</span>
+<span class="source-line-no">307</span><span id="line-307"></span>
+<span class="source-line-no">308</span><span id="line-308">  private static List&lt;SearchParameter&gt; parametersNamed(String name) {</span>
+<span class="source-line-no">309</span><span id="line-309">    return Stream.concat(</span>
+<span class="source-line-no">310</span><span id="line-310">        Stream.of(OccurrenceSearchParameter.values()),</span>
+<span class="source-line-no">311</span><span id="line-311">        Stream.of(EventSearchParameter.values()))</span>
+<span class="source-line-no">312</span><span id="line-312">      .filter(p -&gt; name.equals(p.name()))</span>
+<span class="source-line-no">313</span><span id="line-313">      .filter(p -&gt; String.class.equals(p.type()))</span>
+<span class="source-line-no">314</span><span id="line-314">      .collect(Collectors.toList());</span>
+<span class="source-line-no">315</span><span id="line-315">  }</span>
+<span class="source-line-no">316</span><span id="line-316"></span>
+<span class="source-line-no">317</span><span id="line-317">  /**</span>
+<span class="source-line-no">318</span><span id="line-318">   * Mock implementation of SearchParameter that used a {@link Temporal}.</span>
+<span class="source-line-no">319</span><span id="line-319">   */</span>
+<span class="source-line-no">320</span><span id="line-320">  private enum SearchLocalDateTime implements SearchParameter {</span>
+<span class="source-line-no">321</span><span id="line-321">    SEARCH_LOCAL_DATE_TIME;</span>
+<span class="source-line-no">322</span><span id="line-322">    @Override</span>
+<span class="source-line-no">323</span><span id="line-323">    public Class&lt;?&gt; type() {</span>
+<span class="source-line-no">324</span><span id="line-324">      return LocalDateTime.class;</span>
+<span class="source-line-no">325</span><span id="line-325">    }</span>
+<span class="source-line-no">326</span><span id="line-326"></span>
+<span class="source-line-no">327</span><span id="line-327">    @Override</span>
+<span class="source-line-no">328</span><span id="line-328">    public SearchParameterFormat format() {</span>
+<span class="source-line-no">329</span><span id="line-329">      return null;</span>
+<span class="source-line-no">330</span><span id="line-330">    }</span>
+<span class="source-line-no">331</span><span id="line-331">  }</span>
+<span class="source-line-no">332</span><span id="line-332">}</span>
 
 
 

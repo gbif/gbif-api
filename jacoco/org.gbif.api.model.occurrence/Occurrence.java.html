@@ -77,7 +77,7 @@ import lombok.ToString;
 /**
  * Represents an Occurrence as interpreted by GBIF, adding typed properties on top of the verbatim ones.
  */
-<span class="pc bpc" id="L80" title="519 of 862 branches missed.">@EqualsAndHashCode</span>
+<span class="pc bpc" id="L80" title="529 of 878 branches missed.">@EqualsAndHashCode</span>
 <span class="nc" id="L81">@ToString</span>
 @SuppressWarnings(&quot;unused&quot;)
 public class Occurrence extends VerbatimOccurrence implements LinneanClassification, LinneanClassificationKeys {
@@ -577,6 +577,21 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   )
   private Double distanceFromCentroidInMeters;
 
+<span class="fc" id="L580">  @Schema(</span>
+    description = &quot;Identifiers (MRGIDs) of the [Marine Regions](https://www.marineregions.org/) containing the occurrence, &quot; +
+      &quot;from the Exclusive Economic Zone (EEZ), International Hydrographic Organization (IHO) sea area and &quot; +
+      &quot;Large Marine Ecosystem (LME) layers.\n\n&quot; +
+      &quot;This value is applied by GBIF's processing based on the coordinates of the occurrence.&quot;
+  )
+  private List&lt;String&gt; marineRegionID = new ArrayList&lt;&gt;();
+
+<span class="fc" id="L588">  @Schema(</span>
+    description = &quot;Identifiers of the [Key Biodiversity Area](https://www.keybiodiversityareas.org/) (KBA) sites &quot; +
+      &quot;containing the occurrence.\n\n&quot; +
+      &quot;This value is applied by GBIF's processing based on the coordinates of the occurrence.&quot;
+  )
+  private List&lt;String&gt; kbaSiteID = new ArrayList&lt;&gt;();
+
   @Schema(
     description = &quot;A list (concatenated and separated) of geographic names less specific than the information captured in the dwc:locality term.&quot;,
     externalDocs = @ExternalDocumentation(
@@ -672,13 +687,13 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   )
   private String typifiedName; // missing from DwC
 
-<span class="fc" id="L675">  @Schema(</span>
+<span class="fc" id="L690">  @Schema(</span>
     description = &quot;A specific interpretation issue found during processing and interpretation of the record.\n\n&quot; +
       &quot;See the https://links.gbif.org/occurrence-issues[list of occurrence issues] and the &quot; +
       &quot;https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html[OccurrenceIssue enumeration] &quot; +
       &quot;for possible values and definitions.&quot;
   )
-<span class="fc" id="L681">  private Set&lt;OccurrenceIssue&gt; issues = EnumSet.noneOf(OccurrenceIssue.class);</span>
+<span class="fc" id="L696">  private Set&lt;OccurrenceIssue&gt; issues = EnumSet.noneOf(OccurrenceIssue.class);</span>
 
   // record level
 
@@ -776,7 +791,7 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
 
   // interpreted extension data
 
-<span class="fc" id="L779">  @Schema(</span>
+<span class="fc" id="L794">  @Schema(</span>
     description = &quot;Alternative identifiers for the occurrence.&quot;,
     externalDocs = @ExternalDocumentation(
       description = &quot;GBIF Alternative Identifiers extension&quot;,
@@ -785,7 +800,7 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   )
   private List&lt;Identifier&gt; identifiers = new ArrayList&lt;&gt;();
 
-<span class="fc" id="L788">  @Schema(</span>
+<span class="fc" id="L803">  @Schema(</span>
     description = &quot;Multimedia related to te occurrence.&quot;,
     externalDocs = @ExternalDocumentation(
       description = &quot;GBIF Multimedia extension&quot;,
@@ -794,7 +809,7 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   )
   private List&lt;MediaObject&gt; media = new ArrayList&lt;&gt;();
 
-<span class="fc" id="L797">  @Schema(</span>
+<span class="fc" id="L812">  @Schema(</span>
     description = &quot;Measurements or facts about the the occurrence.&quot;,
     externalDocs = @ExternalDocumentation(
       description = &quot;Darwin Core definition&quot;,
@@ -803,7 +818,7 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   )
   private List&lt;MeasurementOrFact&gt; facts = new ArrayList&lt;&gt;();
 
-<span class="fc" id="L806">  @Schema(</span>
+<span class="fc" id="L821">  @Schema(</span>
     description = &quot;Relationships between occurrences.&quot;,
     externalDocs = @ExternalDocumentation(
       description = &quot;Darwin Core definition&quot;,
@@ -812,7 +827,7 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   )
   private List&lt;OccurrenceRelation&gt; relations = new ArrayList&lt;&gt;();
 
-<span class="fc" id="L815">  @Schema(</span>
+<span class="fc" id="L830">  @Schema(</span>
     description = &quot;A list of the globally unique identifiers for the person, people, groups, or organizations &quot; +
       &quot;responsible for recording the original Occurrence.&quot;,
     externalDocs = @ExternalDocumentation(
@@ -823,7 +838,7 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   @JsonProperty(&quot;recordedByIDs&quot;)
   private List&lt;AgentIdentifier&gt; recordedByIds = new ArrayList&lt;&gt;();
 
-<span class="fc" id="L826">  @Schema(</span>
+<span class="fc" id="L841">  @Schema(</span>
     description = &quot;A list of the globally unique identifiers for the person, people, groups, or organizations &quot; +
       &quot;responsible for assigning the Taxon to the occurrence.&quot;,
     externalDocs = @ExternalDocumentation(
@@ -1066,98 +1081,98 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   )
   private String samplingProtocol;
 
-<span class="fc" id="L1069">  @Schema(</span>
+<span class="fc" id="L1084">  @Schema(</span>
     description = &quot;**Deprecated: use the nucleotideSequence instead.**  The DNA sequence ID of an occurrence.&quot;
   )
   @Deprecated
   private List&lt;String&gt; dnaSequenceID = new ArrayList&lt;&gt;();
 
-<span class="fc" id="L1075">  @Schema(description = &quot;Nucleotide Sequence objects of an occurrence.&quot;)</span>
-<span class="fc" id="L1076">  @Getter</span>
-<span class="fc" id="L1077">  @Setter</span>
+<span class="fc" id="L1090">  @Schema(description = &quot;Nucleotide Sequence objects of an occurrence.&quot;)</span>
+<span class="fc" id="L1091">  @Getter</span>
+<span class="fc" id="L1092">  @Setter</span>
   private List&lt;NucleotideSequence&gt; nucleotideSequence = new ArrayList&lt;&gt;();
 
-<span class="fc" id="L1080">  public Occurrence() {</span>
+<span class="fc" id="L1095">  public Occurrence() {</span>
 
-<span class="fc" id="L1082">  }</span>
+<span class="fc" id="L1097">  }</span>
 
   /**
    * Create occurrence instance from existing verbatim one, copying over all data.
    */
-<span class="fc" id="L1087">  public Occurrence(@Nullable VerbatimOccurrence verbatim) {</span>
-<span class="fc bfc" id="L1088" title="All 2 branches covered.">    if (verbatim != null) {</span>
-<span class="fc" id="L1089">      setKey(verbatim.getKey());</span>
-<span class="fc" id="L1090">      setDatasetKey(verbatim.getDatasetKey());</span>
-<span class="fc" id="L1091">      setPublishingOrgKey(verbatim.getPublishingOrgKey());</span>
-<span class="fc" id="L1092">      setPublishingCountry(verbatim.getPublishingCountry());</span>
-<span class="fc" id="L1093">      setProtocol(verbatim.getProtocol());</span>
-<span class="fc" id="L1094">      setCrawlId(verbatim.getCrawlId());</span>
-<span class="fc bfc" id="L1095" title="All 2 branches covered.">      if (verbatim.getLastCrawled() != null) {</span>
-<span class="fc" id="L1096">        setLastCrawled(new Date(verbatim.getLastCrawled().getTime()));</span>
+<span class="fc" id="L1102">  public Occurrence(@Nullable VerbatimOccurrence verbatim) {</span>
+<span class="fc bfc" id="L1103" title="All 2 branches covered.">    if (verbatim != null) {</span>
+<span class="fc" id="L1104">      setKey(verbatim.getKey());</span>
+<span class="fc" id="L1105">      setDatasetKey(verbatim.getDatasetKey());</span>
+<span class="fc" id="L1106">      setPublishingOrgKey(verbatim.getPublishingOrgKey());</span>
+<span class="fc" id="L1107">      setPublishingCountry(verbatim.getPublishingCountry());</span>
+<span class="fc" id="L1108">      setProtocol(verbatim.getProtocol());</span>
+<span class="fc" id="L1109">      setCrawlId(verbatim.getCrawlId());</span>
+<span class="fc bfc" id="L1110" title="All 2 branches covered.">      if (verbatim.getLastCrawled() != null) {</span>
+<span class="fc" id="L1111">        setLastCrawled(new Date(verbatim.getLastCrawled().getTime()));</span>
       }
-<span class="pc bpc" id="L1098" title="1 of 2 branches missed.">      if (verbatim.getVerbatimFields() != null) {</span>
-<span class="fc" id="L1099">        getVerbatimFields().putAll(verbatim.getVerbatimFields());</span>
+<span class="pc bpc" id="L1113" title="1 of 2 branches missed.">      if (verbatim.getVerbatimFields() != null) {</span>
+<span class="fc" id="L1114">        getVerbatimFields().putAll(verbatim.getVerbatimFields());</span>
       }
-<span class="pc bpc" id="L1101" title="1 of 2 branches missed.">      if (verbatim.getLastParsed() != null) {</span>
-<span class="nc" id="L1102">        setLastParsed(verbatim.getLastParsed());</span>
+<span class="pc bpc" id="L1116" title="1 of 2 branches missed.">      if (verbatim.getLastParsed() != null) {</span>
+<span class="nc" id="L1117">        setLastParsed(verbatim.getLastParsed());</span>
       }
-<span class="fc" id="L1104">      setExtensions(verbatim.getExtensions());</span>
+<span class="fc" id="L1119">      setExtensions(verbatim.getExtensions());</span>
     }
-<span class="fc" id="L1106">  }</span>
+<span class="fc" id="L1121">  }</span>
 
   @Nullable
   public BasisOfRecord getBasisOfRecord() {
-<span class="fc" id="L1110">    return basisOfRecord;</span>
+<span class="fc" id="L1125">    return basisOfRecord;</span>
   }
 
   public void setBasisOfRecord(BasisOfRecord basisOfRecord) {
-<span class="fc" id="L1114">    this.basisOfRecord = basisOfRecord;</span>
-<span class="fc" id="L1115">  }</span>
+<span class="fc" id="L1129">    this.basisOfRecord = basisOfRecord;</span>
+<span class="fc" id="L1130">  }</span>
 
   @Nullable
   public Integer getIndividualCount() {
-<span class="fc" id="L1119">    return individualCount;</span>
+<span class="fc" id="L1134">    return individualCount;</span>
   }
 
   public void setIndividualCount(Integer individualCount) {
-<span class="nc" id="L1123">    this.individualCount = individualCount;</span>
-<span class="nc" id="L1124">  }</span>
+<span class="nc" id="L1138">    this.individualCount = individualCount;</span>
+<span class="nc" id="L1139">  }</span>
 
   @Nullable
   public OccurrenceStatus getOccurrenceStatus() {
-<span class="fc" id="L1128">    return occurrenceStatus;</span>
+<span class="fc" id="L1143">    return occurrenceStatus;</span>
   }
 
   public void setOccurrenceStatus(OccurrenceStatus occurrenceStatus) {
-<span class="nc" id="L1132">    this.occurrenceStatus = occurrenceStatus;</span>
-<span class="nc" id="L1133">  }</span>
+<span class="nc" id="L1147">    this.occurrenceStatus = occurrenceStatus;</span>
+<span class="nc" id="L1148">  }</span>
 
   @Nullable
   public String getSex() {
-<span class="fc" id="L1137">    return sex;</span>
+<span class="fc" id="L1152">    return sex;</span>
   }
 
   public void setSex(String sex) {
-<span class="nc" id="L1141">    this.sex = sex;</span>
-<span class="nc" id="L1142">  }</span>
+<span class="nc" id="L1156">    this.sex = sex;</span>
+<span class="nc" id="L1157">  }</span>
 
   @Nullable
   public String getLifeStage() {
-<span class="fc" id="L1146">    return lifeStage;</span>
+<span class="fc" id="L1161">    return lifeStage;</span>
   }
 
   public void setLifeStage(String lifeStage) {
-<span class="nc" id="L1150">    this.lifeStage = lifeStage;</span>
-<span class="nc" id="L1151">  }</span>
+<span class="nc" id="L1165">    this.lifeStage = lifeStage;</span>
+<span class="nc" id="L1166">  }</span>
 
   @Nullable
   public String getEstablishmentMeans() {
-<span class="fc" id="L1155">    return establishmentMeans;</span>
+<span class="fc" id="L1170">    return establishmentMeans;</span>
   }
 
   public void setEstablishmentMeans(String establishmentMeans) {
-<span class="nc" id="L1159">    this.establishmentMeans = establishmentMeans;</span>
-<span class="nc" id="L1160">  }</span>
+<span class="nc" id="L1174">    this.establishmentMeans = establishmentMeans;</span>
+<span class="nc" id="L1175">  }</span>
 
   /**
    * The best matching, accepted name usage representing this occurrence.
@@ -1166,94 +1181,94 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
    */
   @Nullable
   public Integer getTaxonKey() {
-<span class="fc" id="L1169">    return taxonKey;</span>
+<span class="fc" id="L1184">    return taxonKey;</span>
   }
 
   public void setTaxonKey(Integer taxonKey) {
-<span class="fc" id="L1173">    this.taxonKey = taxonKey;</span>
-<span class="fc" id="L1174">  }</span>
+<span class="fc" id="L1188">    this.taxonKey = taxonKey;</span>
+<span class="fc" id="L1189">  }</span>
 
   @Nullable
   @Override
   public Integer getKingdomKey() {
-<span class="fc" id="L1179">    return kingdomKey;</span>
+<span class="fc" id="L1194">    return kingdomKey;</span>
   }
 
   @Override
   public void setKingdomKey(@Nullable Integer kingdomKey) {
-<span class="fc" id="L1184">    this.kingdomKey = kingdomKey;</span>
-<span class="fc" id="L1185">  }</span>
+<span class="fc" id="L1199">    this.kingdomKey = kingdomKey;</span>
+<span class="fc" id="L1200">  }</span>
 
   @Nullable
   @Override
   public Integer getPhylumKey() {
-<span class="fc" id="L1190">    return phylumKey;</span>
+<span class="fc" id="L1205">    return phylumKey;</span>
   }
 
   @Override
   public void setPhylumKey(@Nullable Integer phylumKey) {
-<span class="nc" id="L1195">    this.phylumKey = phylumKey;</span>
-<span class="nc" id="L1196">  }</span>
+<span class="nc" id="L1210">    this.phylumKey = phylumKey;</span>
+<span class="nc" id="L1211">  }</span>
 
   @Nullable
   @Override
   public Integer getClassKey() {
-<span class="fc" id="L1201">    return classKey;</span>
+<span class="fc" id="L1216">    return classKey;</span>
   }
 
   @Override
   public void setClassKey(@Nullable Integer classKey) {
-<span class="fc" id="L1206">    this.classKey = classKey;</span>
-<span class="fc" id="L1207">  }</span>
+<span class="fc" id="L1221">    this.classKey = classKey;</span>
+<span class="fc" id="L1222">  }</span>
 
   @Nullable
   @Override
   public Integer getOrderKey() {
-<span class="fc" id="L1212">    return orderKey;</span>
+<span class="fc" id="L1227">    return orderKey;</span>
   }
 
   @Override
   public void setOrderKey(@Nullable Integer orderKey) {
-<span class="nc" id="L1217">    this.orderKey = orderKey;</span>
-<span class="nc" id="L1218">  }</span>
+<span class="nc" id="L1232">    this.orderKey = orderKey;</span>
+<span class="nc" id="L1233">  }</span>
 
   @Nullable
   @Override
   public Integer getFamilyKey() {
-<span class="fc" id="L1223">    return familyKey;</span>
+<span class="fc" id="L1238">    return familyKey;</span>
   }
 
   @Override
   public void setFamilyKey(@Nullable Integer familyKey) {
-<span class="fc" id="L1228">    this.familyKey = familyKey;</span>
-<span class="fc" id="L1229">  }</span>
+<span class="fc" id="L1243">    this.familyKey = familyKey;</span>
+<span class="fc" id="L1244">  }</span>
 
   @Nullable
   @Override
   public Integer getGenusKey() {
-<span class="fc" id="L1234">    return genusKey;</span>
+<span class="fc" id="L1249">    return genusKey;</span>
   }
 
   @Override
   public void setGenusKey(@Nullable Integer genusKey) {
-<span class="nc" id="L1239">    this.genusKey = genusKey;</span>
-<span class="nc" id="L1240">  }</span>
+<span class="nc" id="L1254">    this.genusKey = genusKey;</span>
+<span class="nc" id="L1255">  }</span>
 
   @Nullable
   @Override
   public Integer getSubgenusKey() {
-<span class="fc" id="L1245">    return subgenusKey;</span>
+<span class="fc" id="L1260">    return subgenusKey;</span>
   }
 
   @Override
   public void setSubgenusKey(@Nullable Integer subgenusKey) {
-<span class="nc" id="L1250">    this.subgenusKey = subgenusKey;</span>
-<span class="nc" id="L1251">  }</span>
+<span class="nc" id="L1265">    this.subgenusKey = subgenusKey;</span>
+<span class="nc" id="L1266">  }</span>
 
   @Nullable
   @Override
   public Integer getHigherRankKey(Rank rank) {
-<span class="fc" id="L1256">    return ClassificationUtils.getHigherRankKey(this, rank);</span>
+<span class="fc" id="L1271">    return ClassificationUtils.getHigherRankKey(this, rank);</span>
   }
 
   /**
@@ -1265,8 +1280,8 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   @NotNull
   @JsonIgnore
   public Map&lt;Integer, String&gt; getHigherClassificationMap() {
-<span class="fc bfc" id="L1268" title="All 2 branches covered.">    return taxonKey == null ? ClassificationUtils.getHigherClassificationMap(this)</span>
-<span class="fc" id="L1269">      : ClassificationUtils.getHigherClassificationMap(this, taxonKey, null, null);</span>
+<span class="fc bfc" id="L1283" title="All 2 branches covered.">    return taxonKey == null ? ClassificationUtils.getHigherClassificationMap(this)</span>
+<span class="fc" id="L1284">      : ClassificationUtils.getHigherClassificationMap(this, taxonKey, null, null);</span>
   }
 
   /**
@@ -1277,52 +1292,52 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   @Nullable
   @Override
   public Integer getSpeciesKey() {
-<span class="fc" id="L1280">    return speciesKey;</span>
+<span class="fc" id="L1295">    return speciesKey;</span>
   }
 
   @Override
   public void setSpeciesKey(@Nullable Integer speciesKey) {
-<span class="nc" id="L1285">    this.speciesKey = speciesKey;</span>
-<span class="nc" id="L1286">  }</span>
+<span class="nc" id="L1300">    this.speciesKey = speciesKey;</span>
+<span class="nc" id="L1301">  }</span>
 
   /**
    * The accepted taxon key from the selected taxonomy.
    */
   @Nullable
   public Integer getAcceptedTaxonKey() {
-<span class="fc" id="L1293">    return acceptedTaxonKey;</span>
+<span class="fc" id="L1308">    return acceptedTaxonKey;</span>
   }
 
   public void setAcceptedTaxonKey(Integer acceptedTaxonKey) {
-<span class="nc" id="L1297">    this.acceptedTaxonKey = acceptedTaxonKey;</span>
-<span class="nc" id="L1298">  }</span>
+<span class="nc" id="L1312">    this.acceptedTaxonKey = acceptedTaxonKey;</span>
+<span class="nc" id="L1313">  }</span>
 
   @Nullable
   public String getSpecificEpithet() {
-<span class="fc" id="L1302">    return specificEpithet;</span>
+<span class="fc" id="L1317">    return specificEpithet;</span>
   }
 
   public void setSpecificEpithet(String specificEpithet) {
-<span class="nc" id="L1306">    this.specificEpithet = specificEpithet;</span>
-<span class="nc" id="L1307">  }</span>
+<span class="nc" id="L1321">    this.specificEpithet = specificEpithet;</span>
+<span class="nc" id="L1322">  }</span>
 
   @Nullable
   public String getInfraspecificEpithet() {
-<span class="fc" id="L1311">    return infraspecificEpithet;</span>
+<span class="fc" id="L1326">    return infraspecificEpithet;</span>
   }
 
   public void setInfraspecificEpithet(String infraspecificEpithet) {
-<span class="nc" id="L1315">    this.infraspecificEpithet = infraspecificEpithet;</span>
-<span class="nc" id="L1316">  }</span>
+<span class="nc" id="L1330">    this.infraspecificEpithet = infraspecificEpithet;</span>
+<span class="nc" id="L1331">  }</span>
 
   @Nullable
   public Rank getTaxonRank() {
-<span class="fc" id="L1320">    return taxonRank;</span>
+<span class="fc" id="L1335">    return taxonRank;</span>
   }
 
   public void setTaxonRank(Rank taxonRank) {
-<span class="nc" id="L1324">    this.taxonRank = taxonRank;</span>
-<span class="nc" id="L1325">  }</span>
+<span class="nc" id="L1339">    this.taxonRank = taxonRank;</span>
+<span class="nc" id="L1340">  }</span>
 
   /**
    * The status of the use of the scientificName as a label for a taxon.
@@ -1330,48 +1345,48 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
    */
   @Nullable
   public TaxonomicStatus getTaxonomicStatus() {
-<span class="fc" id="L1333">    return taxonomicStatus;</span>
+<span class="fc" id="L1348">    return taxonomicStatus;</span>
   }
 
   public void setTaxonomicStatus(TaxonomicStatus taxonomicStatus) {
-<span class="nc" id="L1337">    this.taxonomicStatus = taxonomicStatus;</span>
-<span class="nc" id="L1338">  }</span>
+<span class="nc" id="L1352">    this.taxonomicStatus = taxonomicStatus;</span>
+<span class="nc" id="L1353">  }</span>
 
   /**
    * The IUCN Red List Category.
    */
   @Nullable
   public String getIucnRedListCategory() {
-<span class="fc" id="L1345">    return iucnRedListCategory;</span>
+<span class="fc" id="L1360">    return iucnRedListCategory;</span>
   }
 
   public void setIucnRedListCategory(String iucnRedListCategory) {
-<span class="nc" id="L1349">    this.iucnRedListCategory = iucnRedListCategory;</span>
-<span class="nc" id="L1350">  }</span>
+<span class="nc" id="L1364">    this.iucnRedListCategory = iucnRedListCategory;</span>
+<span class="nc" id="L1365">  }</span>
 
   /**
    * The scientific name for taxonKey from the selected taxonomy.
    */
   @Nullable
   public String getScientificName() {
-<span class="fc" id="L1357">    return scientificName;</span>
+<span class="fc" id="L1372">    return scientificName;</span>
   }
 
   public void setScientificName(@Nullable String scientificName) {
-<span class="fc" id="L1361">    this.scientificName = scientificName;</span>
-<span class="fc" id="L1362">  }</span>
+<span class="fc" id="L1376">    this.scientificName = scientificName;</span>
+<span class="fc" id="L1377">  }</span>
 
   /**
    * The scientific name authorship for taxonKey from the selected taxonomy.
    */
   @Nullable
   public String getScientificNameAuthorship() {
-<span class="fc" id="L1369">    return scientificNameAuthorship;</span>
+<span class="fc" id="L1384">    return scientificNameAuthorship;</span>
   }
 
   public void setScientificNameAuthorship(String scientificNameAuthorship) {
-<span class="nc" id="L1373">    this.scientificNameAuthorship = scientificNameAuthorship;</span>
-<span class="nc" id="L1374">  }</span>
+<span class="nc" id="L1388">    this.scientificNameAuthorship = scientificNameAuthorship;</span>
+<span class="nc" id="L1389">  }</span>
 
   /**
    * The verbatim scientific name as provided by the source.
@@ -1379,115 +1394,115 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   @Nullable
   @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
   public String getVerbatimScientificName() {
-<span class="nc" id="L1382">    return getVerbatimField(DwcTerm.scientificName);</span>
+<span class="nc" id="L1397">    return getVerbatimField(DwcTerm.scientificName);</span>
   }
 
   public void setVerbatimScientificName(String scientificName) {
     //DO NOTHING
-<span class="fc" id="L1387">  }</span>
+<span class="fc" id="L1402">  }</span>
 
   /**
    * The accepted scientific name for the acceptedTaxonKey from the selected taxonomy.
    */
   @Nullable
   public String getAcceptedScientificName() {
-<span class="fc" id="L1394">    return acceptedScientificName;</span>
+<span class="fc" id="L1409">    return acceptedScientificName;</span>
   }
 
   public void setAcceptedScientificName(String acceptedScientificName) {
-<span class="nc" id="L1398">    this.acceptedScientificName = acceptedScientificName;</span>
-<span class="nc" id="L1399">  }</span>
+<span class="nc" id="L1413">    this.acceptedScientificName = acceptedScientificName;</span>
+<span class="nc" id="L1414">  }</span>
 
   @Nullable
   @Override
   public String getKingdom() {
-<span class="fc" id="L1404">    return kingdom;</span>
+<span class="fc" id="L1419">    return kingdom;</span>
   }
 
   @Override
   public void setKingdom(@Nullable String kingdom) {
-<span class="fc" id="L1409">    this.kingdom = kingdom;</span>
-<span class="fc" id="L1410">  }</span>
+<span class="fc" id="L1424">    this.kingdom = kingdom;</span>
+<span class="fc" id="L1425">  }</span>
 
   @Nullable
   @Override
   public String getPhylum() {
-<span class="fc" id="L1415">    return phylum;</span>
+<span class="fc" id="L1430">    return phylum;</span>
   }
 
   @Override
   public void setPhylum(@Nullable String phylum) {
-<span class="nc" id="L1420">    this.phylum = phylum;</span>
-<span class="nc" id="L1421">  }</span>
+<span class="nc" id="L1435">    this.phylum = phylum;</span>
+<span class="nc" id="L1436">  }</span>
 
   @Nullable
   @Override
   public String getClazz() {
-<span class="fc" id="L1426">    return clazz;</span>
+<span class="fc" id="L1441">    return clazz;</span>
   }
 
   @Override
   public void setClazz(@Nullable String clazz) {
-<span class="fc" id="L1431">    this.clazz = clazz;</span>
-<span class="fc" id="L1432">  }</span>
+<span class="fc" id="L1446">    this.clazz = clazz;</span>
+<span class="fc" id="L1447">  }</span>
 
   @Nullable
   @Override
   public String getOrder() {
-<span class="fc" id="L1437">    return order;</span>
+<span class="fc" id="L1452">    return order;</span>
   }
 
   @Override
   public void setOrder(@Nullable String order) {
-<span class="nc" id="L1442">    this.order = order;</span>
-<span class="nc" id="L1443">  }</span>
+<span class="nc" id="L1457">    this.order = order;</span>
+<span class="nc" id="L1458">  }</span>
 
   @Nullable
   @Override
   public String getFamily() {
-<span class="fc" id="L1448">    return family;</span>
+<span class="fc" id="L1463">    return family;</span>
   }
 
   @Override
   public void setFamily(@Nullable String family) {
-<span class="fc" id="L1453">    this.family = family;</span>
-<span class="fc" id="L1454">  }</span>
+<span class="fc" id="L1468">    this.family = family;</span>
+<span class="fc" id="L1469">  }</span>
 
   @Nullable
   @Override
   public String getGenus() {
-<span class="fc" id="L1459">    return genus;</span>
+<span class="fc" id="L1474">    return genus;</span>
   }
 
   @Override
   public void setGenus(@Nullable String genus) {
-<span class="nc" id="L1464">    this.genus = genus;</span>
-<span class="nc" id="L1465">  }</span>
+<span class="nc" id="L1479">    this.genus = genus;</span>
+<span class="nc" id="L1480">  }</span>
 
   @Nullable
   public String getGenericName() {
-<span class="fc" id="L1469">    return genericName;</span>
+<span class="fc" id="L1484">    return genericName;</span>
   }
 
   public void setGenericName(String genericName) {
-<span class="nc" id="L1473">    this.genericName = genericName;</span>
-<span class="nc" id="L1474">  }</span>
+<span class="nc" id="L1488">    this.genericName = genericName;</span>
+<span class="nc" id="L1489">  }</span>
 
   @Nullable
   @Override
   public String getSubgenus() {
-<span class="fc" id="L1479">    return subgenus;</span>
+<span class="fc" id="L1494">    return subgenus;</span>
   }
 
   @Override
   public void setSubgenus(@Nullable String subgenus) {
-<span class="nc" id="L1484">    this.subgenus = subgenus;</span>
-<span class="nc" id="L1485">  }</span>
+<span class="nc" id="L1499">    this.subgenus = subgenus;</span>
+<span class="nc" id="L1500">  }</span>
 
   @Nullable
   @Override
   public String getHigherRank(Rank rank) {
-<span class="fc" id="L1490">    return ClassificationUtils.getHigherRank(this, rank);</span>
+<span class="fc" id="L1505">    return ClassificationUtils.getHigherRank(this, rank);</span>
   }
 
   /**
@@ -1496,22 +1511,22 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   @Nullable
   @Override
   public String getSpecies() {
-<span class="fc" id="L1499">    return species;</span>
+<span class="fc" id="L1514">    return species;</span>
   }
 
   @Override
   public void setSpecies(@Nullable String species) {
-<span class="nc" id="L1504">    this.species = species;</span>
-<span class="nc" id="L1505">  }</span>
+<span class="nc" id="L1519">    this.species = species;</span>
+<span class="nc" id="L1520">  }</span>
 
   @Nullable
   public Date getDateIdentified() {
-<span class="pc bpc" id="L1509" title="1 of 2 branches missed.">    return dateIdentified == null ? null : new Date(dateIdentified.getTime());</span>
+<span class="pc bpc" id="L1524" title="1 of 2 branches missed.">    return dateIdentified == null ? null : new Date(dateIdentified.getTime());</span>
   }
 
   public void setDateIdentified(@Nullable Date dateIdentified) {
-<span class="pc bpc" id="L1513" title="1 of 2 branches missed.">    this.dateIdentified = dateIdentified == null ? null : new Date(dateIdentified.getTime());</span>
-<span class="fc" id="L1514">  }</span>
+<span class="pc bpc" id="L1528" title="1 of 2 branches missed.">    this.dateIdentified = dateIdentified == null ? null : new Date(dateIdentified.getTime());</span>
+<span class="fc" id="L1529">  }</span>
 
   /**
    * The decimalLongitude in decimal degrees always for the WGS84 datum. If a different geodetic datum was given the verbatim
@@ -1519,42 +1534,42 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
    */
   @Nullable
   public Double getDecimalLongitude() {
-<span class="fc" id="L1522">    return decimalLongitude;</span>
+<span class="fc" id="L1537">    return decimalLongitude;</span>
   }
 
   public void setDecimalLongitude(@Nullable Double decimalLongitude) {
-<span class="fc" id="L1526">    this.decimalLongitude = decimalLongitude;</span>
-<span class="fc" id="L1527">  }</span>
+<span class="fc" id="L1541">    this.decimalLongitude = decimalLongitude;</span>
+<span class="fc" id="L1542">  }</span>
 
   @Nullable
   public Double getDecimalLatitude() {
-<span class="fc" id="L1531">    return decimalLatitude;</span>
+<span class="fc" id="L1546">    return decimalLatitude;</span>
   }
 
   public void setDecimalLatitude(@Nullable Double decimalLatitude) {
-<span class="fc" id="L1535">    this.decimalLatitude = decimalLatitude;</span>
-<span class="fc" id="L1536">  }</span>
+<span class="fc" id="L1550">    this.decimalLatitude = decimalLatitude;</span>
+<span class="fc" id="L1551">  }</span>
 
   /**
    * The uncertainty radius for lat/lon in meters.
    */
   @Nullable
   public Double getCoordinateUncertaintyInMeters() {
-<span class="fc" id="L1543">    return coordinateUncertaintyInMeters;</span>
+<span class="fc" id="L1558">    return coordinateUncertaintyInMeters;</span>
   }
 
   public void setCoordinateUncertaintyInMeters(@Nullable Double coordinateUncertaintyInMeters) {
-<span class="fc" id="L1547">    this.coordinateUncertaintyInMeters = coordinateUncertaintyInMeters;</span>
-<span class="fc" id="L1548">  }</span>
+<span class="fc" id="L1562">    this.coordinateUncertaintyInMeters = coordinateUncertaintyInMeters;</span>
+<span class="fc" id="L1563">  }</span>
 
   @Nullable
   public Double getCoordinatePrecision() {
-<span class="fc" id="L1552">    return coordinatePrecision;</span>
+<span class="fc" id="L1567">    return coordinatePrecision;</span>
   }
 
   public void setCoordinatePrecision(Double coordinatePrecision) {
-<span class="nc" id="L1556">    this.coordinatePrecision = coordinatePrecision;</span>
-<span class="nc" id="L1557">  }</span>
+<span class="nc" id="L1571">    this.coordinatePrecision = coordinatePrecision;</span>
+<span class="nc" id="L1572">  }</span>
 
   /**
    * @deprecated to be removed in the public v2 of the API (see POR-3061)
@@ -1564,12 +1579,12 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   @Nullable
   @Deprecated
   public Double getCoordinateAccuracy() {
-<span class="fc" id="L1567">    return coordinateAccuracy;</span>
+<span class="fc" id="L1582">    return coordinateAccuracy;</span>
   }
 
   public void setCoordinateAccuracy(@Nullable Double coordinateAccuracy) {
-<span class="fc" id="L1571">    this.coordinateAccuracy = coordinateAccuracy;</span>
-<span class="fc" id="L1572">  }</span>
+<span class="fc" id="L1586">    this.coordinateAccuracy = coordinateAccuracy;</span>
+<span class="fc" id="L1587">  }</span>
 
   /**
    * The geodetic datum for the interpreted decimal coordinates.
@@ -1581,10 +1596,10 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   )
   @Nullable
   public String getGeodeticDatum() {
-<span class="fc bfc" id="L1584" title="All 2 branches covered.">    if (decimalLatitude != null) {</span>
-<span class="fc" id="L1585">      return GEO_DATUM;</span>
+<span class="fc bfc" id="L1599" title="All 2 branches covered.">    if (decimalLatitude != null) {</span>
+<span class="fc" id="L1600">      return GEO_DATUM;</span>
     }
-<span class="fc" id="L1587">    return null;</span>
+<span class="fc" id="L1602">    return null;</span>
   }
 
   /**
@@ -1592,7 +1607,7 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
    */
   private void setGeodeticDatum(String datum) {
     // ignore, we have a static WGS84 value
-<span class="fc" id="L1595">  }</span>
+<span class="fc" id="L1610">  }</span>
 
   /**
    * Elevation in meters usually above sea level (altitude).
@@ -1601,12 +1616,12 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
    */
   @Nullable
   public Double getElevation() {
-<span class="fc" id="L1604">    return elevation;</span>
+<span class="fc" id="L1619">    return elevation;</span>
   }
 
   public void setElevation(@Nullable Double elevation) {
-<span class="nc" id="L1608">    this.elevation = elevation;</span>
-<span class="nc" id="L1609">  }</span>
+<span class="nc" id="L1623">    this.elevation = elevation;</span>
+<span class="nc" id="L1624">  }</span>
 
   /**
    * Elevation accuracy is the uncertainty for the elevation in meters.
@@ -1615,12 +1630,12 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
    */
   @Nullable
   public Double getElevationAccuracy() {
-<span class="fc" id="L1618">    return elevationAccuracy;</span>
+<span class="fc" id="L1633">    return elevationAccuracy;</span>
   }
 
   public void setElevationAccuracy(@Nullable Double elevationAccuracy) {
-<span class="nc" id="L1622">    this.elevationAccuracy = elevationAccuracy;</span>
-<span class="nc" id="L1623">  }</span>
+<span class="nc" id="L1637">    this.elevationAccuracy = elevationAccuracy;</span>
+<span class="nc" id="L1638">  }</span>
 
   /**
    * Depth in meters below the surface. Complimentary to elevation, the depth can be 10 meters below the surface of a
@@ -1630,12 +1645,12 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
    */
   @Nullable
   public Double getDepth() {
-<span class="fc" id="L1633">    return depth;</span>
+<span class="fc" id="L1648">    return depth;</span>
   }
 
   public void setDepth(@Nullable Double depth) {
-<span class="nc" id="L1637">    this.depth = depth;</span>
-<span class="nc" id="L1638">  }</span>
+<span class="nc" id="L1652">    this.depth = depth;</span>
+<span class="nc" id="L1653">  }</span>
 
   /**
    * Depth accuracy is the uncertainty for the depth in meters.
@@ -1644,21 +1659,21 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
    */
   @Nullable
   public Double getDepthAccuracy() {
-<span class="fc" id="L1647">    return depthAccuracy;</span>
+<span class="fc" id="L1662">    return depthAccuracy;</span>
   }
 
   public void setDepthAccuracy(@Nullable Double depthAccuracy) {
-<span class="nc" id="L1651">    this.depthAccuracy = depthAccuracy;</span>
-<span class="nc" id="L1652">  }</span>
+<span class="nc" id="L1666">    this.depthAccuracy = depthAccuracy;</span>
+<span class="nc" id="L1667">  }</span>
 
   @Nullable
   public Continent getContinent() {
-<span class="fc" id="L1656">    return continent;</span>
+<span class="fc" id="L1671">    return continent;</span>
   }
 
   public void setContinent(@Nullable Continent continent) {
-<span class="fc" id="L1660">    this.continent = continent;</span>
-<span class="fc" id="L1661">  }</span>
+<span class="fc" id="L1675">    this.continent = continent;</span>
+<span class="fc" id="L1676">  }</span>
 
   @Schema(
     description = &quot;The 2-letter country code (as per ISO-3166-1) of the country, territory or area in which the &quot; +
@@ -1671,22 +1686,22 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   @Nullable
   @JsonProperty(&quot;countryCode&quot;)
   public Country getCountry() {
-<span class="fc" id="L1674">    return country;</span>
+<span class="fc" id="L1689">    return country;</span>
   }
 
   public void setCountry(@Nullable Country country) {
-<span class="fc" id="L1678">    this.country = country;</span>
-<span class="fc" id="L1679">  }</span>
+<span class="fc" id="L1693">    this.country = country;</span>
+<span class="fc" id="L1694">  }</span>
 
   @Nullable
   @JsonProperty(&quot;gbifRegion&quot;)
   public GbifRegion getGbifRegion() {
-<span class="fc" id="L1684">    return Optional.ofNullable(country).map(Country::getGbifRegion).orElse(null);</span>
+<span class="fc" id="L1699">    return Optional.ofNullable(country).map(Country::getGbifRegion).orElse(null);</span>
   }
 
   private void setGbifRegion(String gbifRegion) {
     // ignore, setter only to avoid JSON being written into the fields map
-<span class="fc" id="L1689">  }</span>
+<span class="fc" id="L1704">  }</span>
 
   /**
    * Renders the country title as a JSON property country in addition to the ISO 3166 2 letter countryCode being
@@ -1704,59 +1719,81 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   @Nullable
   @JsonProperty(&quot;country&quot;)
   private String getCountryTitle() {
-<span class="fc bfc" id="L1707" title="All 2 branches covered.">    return country == null ? null : country.getTitle();</span>
+<span class="fc bfc" id="L1722" title="All 2 branches covered.">    return country == null ? null : country.getTitle();</span>
   }
 
   private void setCountryTitle(String country) {
     // ignore, setter only to avoid JSON being written into the fields map
-<span class="fc" id="L1712">  }</span>
+<span class="fc" id="L1727">  }</span>
 
   @Nullable
   public String getStateProvince() {
-<span class="fc" id="L1716">    return stateProvince;</span>
+<span class="fc" id="L1731">    return stateProvince;</span>
   }
 
   public void setStateProvince(@Nullable String stateProvince) {
-<span class="nc" id="L1720">    this.stateProvince = stateProvince;</span>
-<span class="nc" id="L1721">  }</span>
+<span class="nc" id="L1735">    this.stateProvince = stateProvince;</span>
+<span class="nc" id="L1736">  }</span>
 
   @Nullable
   public String getWaterBody() {
-<span class="fc" id="L1725">    return waterBody;</span>
+<span class="fc" id="L1740">    return waterBody;</span>
   }
 
   public void setWaterBody(@Nullable String waterBody) {
-<span class="nc" id="L1729">    this.waterBody = waterBody;</span>
-<span class="nc" id="L1730">  }</span>
+<span class="nc" id="L1744">    this.waterBody = waterBody;</span>
+<span class="nc" id="L1745">  }</span>
 
   /**
    * The distance in metres from a known centroid, e.g. a country centroid.
    */
   public Double getDistanceFromCentroidInMeters() {
-<span class="fc" id="L1736">    return distanceFromCentroidInMeters;</span>
+<span class="fc" id="L1751">    return distanceFromCentroidInMeters;</span>
   }
 
   public void setDistanceFromCentroidInMeters(Double distanceFromCentroidInMeters) {
-<span class="nc" id="L1740">    this.distanceFromCentroidInMeters = distanceFromCentroidInMeters;</span>
-<span class="nc" id="L1741">  }</span>
+<span class="nc" id="L1755">    this.distanceFromCentroidInMeters = distanceFromCentroidInMeters;</span>
+<span class="nc" id="L1756">  }</span>
+
+  /**
+   * The identifiers (MRGIDs) of the Marine Regions (EEZ, IHO and LME) containing the occurrence.
+   */
+  public List&lt;String&gt; getMarineRegionID() {
+<span class="fc" id="L1762">    return marineRegionID;</span>
+  }
+
+  public void setMarineRegionID(List&lt;String&gt; marineRegionID) {
+<span class="fc" id="L1766">    this.marineRegionID = marineRegionID;</span>
+<span class="fc" id="L1767">  }</span>
+
+  /**
+   * The identifiers of the Key Biodiversity Area (KBA) sites containing the occurrence.
+   */
+  public List&lt;String&gt; getKbaSiteID() {
+<span class="fc" id="L1773">    return kbaSiteID;</span>
+  }
+
+  public void setKbaSiteID(List&lt;String&gt; kbaSiteID) {
+<span class="fc" id="L1777">    this.kbaSiteID = kbaSiteID;</span>
+<span class="fc" id="L1778">  }</span>
 
   @Nullable
   public String getHigherGeography() {
-<span class="fc" id="L1745">    return higherGeography;</span>
+<span class="fc" id="L1782">    return higherGeography;</span>
   }
 
   public void setHigherGeography(String higherGeography) {
-<span class="nc" id="L1749">    this.higherGeography = higherGeography;</span>
-<span class="nc" id="L1750">  }</span>
+<span class="nc" id="L1786">    this.higherGeography = higherGeography;</span>
+<span class="nc" id="L1787">  }</span>
 
   @Nullable
   public String getGeoreferencedBy() {
-<span class="fc" id="L1754">    return georeferencedBy;</span>
+<span class="fc" id="L1791">    return georeferencedBy;</span>
   }
 
   public void setGeoreferencedBy(String georeferencedBy) {
-<span class="nc" id="L1758">    this.georeferencedBy = georeferencedBy;</span>
-<span class="nc" id="L1759">  }</span>
+<span class="nc" id="L1795">    this.georeferencedBy = georeferencedBy;</span>
+<span class="nc" id="L1796">  }</span>
 
   /**
    * The full year of the event date.
@@ -1767,12 +1804,12 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   @Max(2030)
   @Nullable
   public Integer getYear() {
-<span class="fc" id="L1770">    return year;</span>
+<span class="fc" id="L1807">    return year;</span>
   }
 
   public void setYear(@Nullable Integer year) {
-<span class="fc" id="L1774">    this.year = year;</span>
-<span class="fc" id="L1775">  }</span>
+<span class="fc" id="L1811">    this.year = year;</span>
+<span class="fc" id="L1812">  }</span>
 
   /**
    * The month of the year of the event date starting with zero for january following {@link Date}.
@@ -1783,12 +1820,12 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   @Max(12)
   @Nullable
   public Integer getMonth() {
-<span class="fc" id="L1786">    return month;</span>
+<span class="fc" id="L1823">    return month;</span>
   }
 
   public void setMonth(@Nullable Integer month) {
-<span class="fc" id="L1790">    this.month = month;</span>
-<span class="fc" id="L1791">  }</span>
+<span class="fc" id="L1827">    this.month = month;</span>
+<span class="fc" id="L1828">  }</span>
 
   /**
    * The day of the month of the event date.
@@ -1799,24 +1836,24 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   @Max(31)
   @Nullable
   public Integer getDay() {
-<span class="fc" id="L1802">    return day;</span>
+<span class="fc" id="L1839">    return day;</span>
   }
 
   public void setDay(@Nullable Integer day) {
-<span class="fc" id="L1806">    this.day = day;</span>
-<span class="fc" id="L1807">  }</span>
+<span class="fc" id="L1843">    this.day = day;</span>
+<span class="fc" id="L1844">  }</span>
 
   /**
    * The date the occurrence was recorded or collected.
    */
   @Nullable
   public IsoDateInterval getEventDate() {
-<span class="pc bpc" id="L1814" title="1 of 2 branches missed.">    return eventDate == null ? null : new IsoDateInterval(eventDate.getFrom(), eventDate.getTo());</span>
+<span class="pc bpc" id="L1851" title="1 of 2 branches missed.">    return eventDate == null ? null : new IsoDateInterval(eventDate.getFrom(), eventDate.getTo());</span>
   }
 
   public void setEventDate(@Nullable IsoDateInterval eventDate) {
-<span class="pc bpc" id="L1818" title="1 of 2 branches missed.">    this.eventDate = eventDate == null ? null : new IsoDateInterval(eventDate.getFrom(), eventDate.getTo());</span>
-<span class="fc" id="L1819">  }</span>
+<span class="pc bpc" id="L1855" title="1 of 2 branches missed.">    this.eventDate = eventDate == null ? null : new IsoDateInterval(eventDate.getFrom(), eventDate.getTo());</span>
+<span class="fc" id="L1856">  }</span>
 
   /**
    * The earliest integer day of the year of the event.
@@ -1827,12 +1864,12 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   @Max(366)
   @Nullable
   public Integer getStartDayOfYear() {
-<span class="fc" id="L1830">    return startDayOfYear;</span>
+<span class="fc" id="L1867">    return startDayOfYear;</span>
   }
 
   public void setStartDayOfYear(@Nullable Integer startDayOfYear) {
-<span class="nc" id="L1834">    this.startDayOfYear = startDayOfYear;</span>
-<span class="nc" id="L1835">  }</span>
+<span class="nc" id="L1871">    this.startDayOfYear = startDayOfYear;</span>
+<span class="nc" id="L1872">  }</span>
 
   /**
    * The latest integer day of the year of the event.
@@ -1843,53 +1880,53 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
   @Max(366)
   @Nullable
   public Integer getEndDayOfYear() {
-<span class="fc" id="L1846">    return endDayOfYear;</span>
+<span class="fc" id="L1883">    return endDayOfYear;</span>
   }
 
   public void setEndDayOfYear(@Nullable Integer endDayOfYear) {
-<span class="nc" id="L1850">    this.endDayOfYear = endDayOfYear;</span>
-<span class="nc" id="L1851">  }</span>
+<span class="nc" id="L1887">    this.endDayOfYear = endDayOfYear;</span>
+<span class="nc" id="L1888">  }</span>
 
   @Nullable
   public String getTypeStatus() {
-<span class="fc" id="L1855">    return typeStatus;</span>
+<span class="fc" id="L1892">    return typeStatus;</span>
   }
 
   public void setTypeStatus(@Nullable String typeStatus) {
-<span class="nc" id="L1859">    this.typeStatus = typeStatus;</span>
-<span class="nc" id="L1860">  }</span>
+<span class="nc" id="L1896">    this.typeStatus = typeStatus;</span>
+<span class="nc" id="L1897">  }</span>
 
   /**
    * The scientific name the type status of this specimen applies to.
    */
   @Nullable
   public String getTypifiedName() {
-<span class="fc" id="L1867">    return typifiedName;</span>
+<span class="fc" id="L1904">    return typifiedName;</span>
   }
 
   public void setTypifiedName(@Nullable String typifiedName) {
-<span class="nc" id="L1871">    this.typifiedName = typifiedName;</span>
-<span class="nc" id="L1872">  }</span>
+<span class="nc" id="L1908">    this.typifiedName = typifiedName;</span>
+<span class="nc" id="L1909">  }</span>
 
   /**
    * A set of issues found for this occurrence.
    */
   @NotNull
   public Set&lt;OccurrenceIssue&gt; getIssues() {
-<span class="fc" id="L1879">    return issues;</span>
+<span class="fc" id="L1916">    return issues;</span>
   }
 
   public void setIssues(Set&lt;OccurrenceIssue&gt; issues) {
-<span class="fc" id="L1883">    Objects.requireNonNull(issues, &quot;Issues cannot be null&quot;);</span>
-<span class="fc" id="L1884">    EnumSet&lt;OccurrenceIssue&gt; set = EnumSet.noneOf(OccurrenceIssue.class);</span>
-<span class="fc" id="L1885">    set.addAll(issues);</span>
-<span class="fc" id="L1886">    this.issues = set;</span>
-<span class="fc" id="L1887">  }</span>
+<span class="fc" id="L1920">    Objects.requireNonNull(issues, &quot;Issues cannot be null&quot;);</span>
+<span class="fc" id="L1921">    EnumSet&lt;OccurrenceIssue&gt; set = EnumSet.noneOf(OccurrenceIssue.class);</span>
+<span class="fc" id="L1922">    set.addAll(issues);</span>
+<span class="fc" id="L1923">    this.issues = set;</span>
+<span class="fc" id="L1924">  }</span>
 
   public void addIssue(OccurrenceIssue issue) {
-<span class="fc" id="L1890">    Objects.requireNonNull(issue, &quot;Issue needs to be specified&quot;);</span>
-<span class="fc" id="L1891">    issues.add(issue);</span>
-<span class="fc" id="L1892">  }</span>
+<span class="fc" id="L1927">    Objects.requireNonNull(issue, &quot;Issue needs to be specified&quot;);</span>
+<span class="fc" id="L1928">    issues.add(issue);</span>
+<span class="fc" id="L1929">  }</span>
 
   /**
    * The interpreted dc:modified from the verbatim source data.
@@ -1897,107 +1934,107 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
    */
   @Nullable
   public Date getModified() {
-<span class="pc bpc" id="L1900" title="1 of 2 branches missed.">    return modified == null ? null : new Date(modified.getTime());</span>
+<span class="pc bpc" id="L1937" title="1 of 2 branches missed.">    return modified == null ? null : new Date(modified.getTime());</span>
   }
 
   public void setModified(@Nullable Date modified) {
-<span class="pc bpc" id="L1904" title="1 of 2 branches missed.">    this.modified = modified == null ? null : new Date(modified.getTime());</span>
-<span class="fc" id="L1905">  }</span>
+<span class="pc bpc" id="L1941" title="1 of 2 branches missed.">    this.modified = modified == null ? null : new Date(modified.getTime());</span>
+<span class="fc" id="L1942">  }</span>
 
   /**
    * The date this occurrence last went through the interpretation phase of the GBIF indexing.
    */
   @Nullable
   public Date getLastInterpreted() {
-<span class="fc bfc" id="L1912" title="All 2 branches covered.">    return lastInterpreted == null ? null : new Date(lastInterpreted.getTime());</span>
+<span class="fc bfc" id="L1949" title="All 2 branches covered.">    return lastInterpreted == null ? null : new Date(lastInterpreted.getTime());</span>
   }
 
   public void setLastInterpreted(@Nullable Date lastInterpreted) {
-<span class="fc bfc" id="L1916" title="All 2 branches covered.">    this.lastInterpreted = lastInterpreted == null ? null : new Date(lastInterpreted.getTime());</span>
-<span class="fc" id="L1917">  }</span>
+<span class="fc bfc" id="L1953" title="All 2 branches covered.">    this.lastInterpreted = lastInterpreted == null ? null : new Date(lastInterpreted.getTime());</span>
+<span class="fc" id="L1954">  }</span>
 
   /**
    * An external link to more details, the records &quot;homepage&quot;.
    */
   @Nullable
   public URI getReferences() {
-<span class="fc" id="L1924">    return references;</span>
+<span class="fc" id="L1961">    return references;</span>
   }
 
   public void setReferences(URI references) {
-<span class="nc" id="L1928">    this.references = references;</span>
-<span class="nc" id="L1929">  }</span>
+<span class="nc" id="L1965">    this.references = references;</span>
+<span class="nc" id="L1966">  }</span>
 
   /**
    * A number or enumeration value for the quantity of organisms.
    */
   @Nullable
   public Double getOrganismQuantity() {
-<span class="fc" id="L1936">    return organismQuantity;</span>
+<span class="fc" id="L1973">    return organismQuantity;</span>
   }
 
   public void setOrganismQuantity(@Nullable Double organismQuantity) {
-<span class="nc" id="L1940">    this.organismQuantity = organismQuantity;</span>
-<span class="nc" id="L1941">  }</span>
+<span class="nc" id="L1977">    this.organismQuantity = organismQuantity;</span>
+<span class="nc" id="L1978">  }</span>
 
   /**
    * The type of quantification system used for the quantity of organisms.
    */
   @Nullable
   public String getOrganismQuantityType() {
-<span class="fc" id="L1948">    return organismQuantityType;</span>
+<span class="fc" id="L1985">    return organismQuantityType;</span>
   }
 
   public void setOrganismQuantityType(@Nullable String organismQuantityType) {
-<span class="nc" id="L1952">    this.organismQuantityType = organismQuantityType;</span>
-<span class="nc" id="L1953">  }</span>
+<span class="nc" id="L1989">    this.organismQuantityType = organismQuantityType;</span>
+<span class="nc" id="L1990">  }</span>
 
   /**
    * The unit of measurement of the size (time duration, length, area, or volume) of a sample in a sampling event.
    */
   @Nullable
   public String getSampleSizeUnit() {
-<span class="fc" id="L1960">    return sampleSizeUnit;</span>
+<span class="fc" id="L1997">    return sampleSizeUnit;</span>
   }
 
   public void setSampleSizeUnit(@Nullable String sampleSizeUnit) {
-<span class="nc" id="L1964">    this.sampleSizeUnit = sampleSizeUnit;</span>
-<span class="nc" id="L1965">  }</span>
+<span class="nc" id="L2001">    this.sampleSizeUnit = sampleSizeUnit;</span>
+<span class="nc" id="L2002">  }</span>
 
   /**
    * A numeric value for a measurement of the size (time duration, length, area, or volume) of a sample in a sampling event.
    */
   @Nullable
   public Double getSampleSizeValue() {
-<span class="fc" id="L1972">    return sampleSizeValue;</span>
+<span class="fc" id="L2009">    return sampleSizeValue;</span>
   }
 
   public void setSampleSizeValue(@Nullable Double sampleSizeValue) {
-<span class="nc" id="L1976">    this.sampleSizeValue = sampleSizeValue;</span>
-<span class="nc" id="L1977">  }</span>
+<span class="nc" id="L2013">    this.sampleSizeValue = sampleSizeValue;</span>
+<span class="nc" id="L2014">  }</span>
 
   /**
    * Calculated filed organismQuantity / sampleSizeValue, if the type is identical
    */
   @Nullable
   public Double getRelativeOrganismQuantity() {
-<span class="fc" id="L1984">    return relativeOrganismQuantity;</span>
+<span class="fc" id="L2021">    return relativeOrganismQuantity;</span>
   }
 
   public void setRelativeOrganismQuantity(@Nullable Double relativeOrganismQuantity) {
-<span class="nc" id="L1988">    this.relativeOrganismQuantity = relativeOrganismQuantity;</span>
-<span class="nc" id="L1989">  }</span>
+<span class="nc" id="L2025">    this.relativeOrganismQuantity = relativeOrganismQuantity;</span>
+<span class="nc" id="L2026">  }</span>
 
   /**
    * Flag occurrence when associatedSequences/extension exists
    */
   public boolean getIsSequenced() {
-<span class="fc" id="L1995">    return isSequenced;</span>
+<span class="fc" id="L2032">    return isSequenced;</span>
   }
 
   public void setIsSequenced(boolean isSequenced) {
-<span class="fc" id="L1999">    this.isSequenced = isSequenced;</span>
-<span class="fc" id="L2000">  }</span>
+<span class="fc" id="L2036">    this.isSequenced = isSequenced;</span>
+<span class="fc" id="L2037">  }</span>
 
   /**
    * A list (concatenated and separated) of identifiers (publication, global unique identifier, URI) of genetic
@@ -2005,349 +2042,349 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
    */
   @Nullable
   public String getAssociatedSequences() {
-<span class="fc" id="L2008">    return associatedSequences;</span>
+<span class="fc" id="L2045">    return associatedSequences;</span>
   }
 
   public void setAssociatedSequences(String associatedSequences) {
-<span class="nc" id="L2012">    this.associatedSequences = associatedSequences;</span>
-<span class="nc" id="L2013">  }</span>
+<span class="nc" id="L2049">    this.associatedSequences = associatedSequences;</span>
+<span class="nc" id="L2050">  }</span>
 
   /**
    * Applied license to the occurrence record or dataset to which this record belongs to.
    */
   @NotNull
   public License getLicense() {
-<span class="fc" id="L2020">    return license;</span>
+<span class="fc" id="L2057">    return license;</span>
   }
 
   public void setLicense(License license) {
-<span class="nc" id="L2024">    this.license = license;</span>
-<span class="nc" id="L2025">  }</span>
+<span class="nc" id="L2061">    this.license = license;</span>
+<span class="nc" id="L2062">  }</span>
 
   @NotNull
   public List&lt;Identifier&gt; getIdentifiers() {
-<span class="fc" id="L2029">    return identifiers;</span>
+<span class="fc" id="L2066">    return identifiers;</span>
   }
 
   public void setIdentifiers(List&lt;Identifier&gt; identifiers) {
-<span class="fc" id="L2033">    this.identifiers = identifiers;</span>
-<span class="fc" id="L2034">  }</span>
+<span class="fc" id="L2070">    this.identifiers = identifiers;</span>
+<span class="fc" id="L2071">  }</span>
 
   @NotNull
   public List&lt;MediaObject&gt; getMedia() {
-<span class="fc" id="L2038">    return media;</span>
+<span class="fc" id="L2075">    return media;</span>
   }
 
   public void setMedia(List&lt;MediaObject&gt; media) {
-<span class="fc" id="L2042">    this.media = media;</span>
-<span class="fc" id="L2043">  }</span>
+<span class="fc" id="L2079">    this.media = media;</span>
+<span class="fc" id="L2080">  }</span>
 
   @NotNull
   public List&lt;MeasurementOrFact&gt; getFacts() {
-<span class="fc" id="L2047">    return facts;</span>
+<span class="fc" id="L2084">    return facts;</span>
   }
 
   public void setFacts(List&lt;MeasurementOrFact&gt; facts) {
-<span class="fc" id="L2051">    this.facts = facts;</span>
-<span class="fc" id="L2052">  }</span>
+<span class="fc" id="L2088">    this.facts = facts;</span>
+<span class="fc" id="L2089">  }</span>
 
   @NotNull
   public List&lt;OccurrenceRelation&gt; getRelations() {
-<span class="fc" id="L2056">    return relations;</span>
+<span class="fc" id="L2093">    return relations;</span>
   }
 
   public void setRelations(List&lt;OccurrenceRelation&gt; relations) {
-<span class="fc" id="L2060">    this.relations = relations;</span>
-<span class="fc" id="L2061">  }</span>
+<span class="fc" id="L2097">    this.relations = relations;</span>
+<span class="fc" id="L2098">  }</span>
 
   @NotNull
   public List&lt;AgentIdentifier&gt; getRecordedByIds() {
-<span class="fc" id="L2065">    return recordedByIds;</span>
+<span class="fc" id="L2102">    return recordedByIds;</span>
   }
 
   public void setRecordedByIds(List&lt;AgentIdentifier&gt; recordedByIds) {
-<span class="fc" id="L2069">    this.recordedByIds = recordedByIds;</span>
-<span class="fc" id="L2070">  }</span>
+<span class="fc" id="L2106">    this.recordedByIds = recordedByIds;</span>
+<span class="fc" id="L2107">  }</span>
 
   @NotNull
   public List&lt;AgentIdentifier&gt; getIdentifiedByIds() {
-<span class="fc" id="L2074">    return identifiedByIds;</span>
+<span class="fc" id="L2111">    return identifiedByIds;</span>
   }
 
   public void setIdentifiedByIds(List&lt;AgentIdentifier&gt; identifiedByIds) {
-<span class="fc" id="L2078">    this.identifiedByIds = identifiedByIds;</span>
-<span class="fc" id="L2079">  }</span>
+<span class="fc" id="L2115">    this.identifiedByIds = identifiedByIds;</span>
+<span class="fc" id="L2116">  }</span>
 
   @NotNull
   public Gadm getGadm() {
-<span class="fc" id="L2083">    return gadm;</span>
+<span class="fc" id="L2120">    return gadm;</span>
   }
 
   public void setGadm(Gadm gadm) {
-<span class="fc" id="L2087">    this.gadm = gadm;</span>
-<span class="fc" id="L2088">  }</span>
+<span class="fc" id="L2124">    this.gadm = gadm;</span>
+<span class="fc" id="L2125">  }</span>
 
   @Nullable
   public UUID getInstitutionKey() {
-<span class="fc" id="L2092">    return institutionKey;</span>
+<span class="fc" id="L2129">    return institutionKey;</span>
   }
 
   public void setInstitutionKey(UUID institutionKey) {
-<span class="nc" id="L2096">    this.institutionKey = institutionKey;</span>
-<span class="nc" id="L2097">  }</span>
+<span class="nc" id="L2133">    this.institutionKey = institutionKey;</span>
+<span class="nc" id="L2134">  }</span>
 
   @Nullable
   public UUID getCollectionKey() {
-<span class="fc" id="L2101">    return collectionKey;</span>
+<span class="fc" id="L2138">    return collectionKey;</span>
   }
 
   public void setCollectionKey(UUID collectionKey) {
-<span class="nc" id="L2105">    this.collectionKey = collectionKey;</span>
-<span class="nc" id="L2106">  }</span>
+<span class="nc" id="L2142">    this.collectionKey = collectionKey;</span>
+<span class="nc" id="L2143">  }</span>
 
   public boolean getIsInCluster() {
-<span class="fc" id="L2109">    return isInCluster;</span>
+<span class="fc" id="L2146">    return isInCluster;</span>
   }
 
   public void setIsInCluster(boolean isInCluster) {
-<span class="fc" id="L2113">    this.isInCluster = isInCluster;</span>
-<span class="fc" id="L2114">  }</span>
+<span class="fc" id="L2150">    this.isInCluster = isInCluster;</span>
+<span class="fc" id="L2151">  }</span>
 
   @Nullable
   public String getDegreeOfEstablishment() {
-<span class="fc" id="L2118">    return degreeOfEstablishment;</span>
+<span class="fc" id="L2155">    return degreeOfEstablishment;</span>
   }
 
   public void setDegreeOfEstablishment(String degreeOfEstablishment) {
-<span class="nc" id="L2122">    this.degreeOfEstablishment = degreeOfEstablishment;</span>
-<span class="nc" id="L2123">  }</span>
+<span class="nc" id="L2159">    this.degreeOfEstablishment = degreeOfEstablishment;</span>
+<span class="nc" id="L2160">  }</span>
 
   @Nullable
   public String getPathway() {
-<span class="fc" id="L2127">    return pathway;</span>
+<span class="fc" id="L2164">    return pathway;</span>
   }
 
   public void setPathway(String pathway) {
-<span class="nc" id="L2131">    this.pathway = pathway;</span>
-<span class="nc" id="L2132">  }</span>
+<span class="nc" id="L2168">    this.pathway = pathway;</span>
+<span class="nc" id="L2169">  }</span>
 
   public String getDatasetID() {
-<span class="fc" id="L2135">    return datasetID;</span>
+<span class="fc" id="L2172">    return datasetID;</span>
   }
 
   public void setDatasetID(String datasetID) {
-<span class="nc" id="L2139">    this.datasetID = datasetID;</span>
-<span class="nc" id="L2140">  }</span>
+<span class="nc" id="L2176">    this.datasetID = datasetID;</span>
+<span class="nc" id="L2177">  }</span>
 
   public String getDatasetName() {
-<span class="fc" id="L2143">    return datasetName;</span>
+<span class="fc" id="L2180">    return datasetName;</span>
   }
 
   public void setDatasetName(String datasetName) {
-<span class="nc" id="L2147">    this.datasetName = datasetName;</span>
-<span class="nc" id="L2148">  }</span>
+<span class="nc" id="L2184">    this.datasetName = datasetName;</span>
+<span class="nc" id="L2185">  }</span>
 
   public String getOtherCatalogNumbers() {
-<span class="fc" id="L2151">    return otherCatalogNumbers;</span>
+<span class="fc" id="L2188">    return otherCatalogNumbers;</span>
   }
 
   public void setOtherCatalogNumbers(String otherCatalogNumbers) {
-<span class="nc" id="L2155">    this.otherCatalogNumbers = otherCatalogNumbers;</span>
-<span class="nc" id="L2156">  }</span>
+<span class="nc" id="L2192">    this.otherCatalogNumbers = otherCatalogNumbers;</span>
+<span class="nc" id="L2193">  }</span>
 
   @Nullable
   public String getEarliestEonOrLowestEonothem() {
-<span class="fc" id="L2160">    return earliestEonOrLowestEonothem;</span>
+<span class="fc" id="L2197">    return earliestEonOrLowestEonothem;</span>
   }
 
   public void setEarliestEonOrLowestEonothem(String earliestEonOrLowestEonothem) {
-<span class="nc" id="L2164">    this.earliestEonOrLowestEonothem = earliestEonOrLowestEonothem;</span>
-<span class="nc" id="L2165">  }</span>
+<span class="nc" id="L2201">    this.earliestEonOrLowestEonothem = earliestEonOrLowestEonothem;</span>
+<span class="nc" id="L2202">  }</span>
 
   @Nullable
   public String getLatestEonOrHighestEonothem() {
-<span class="fc" id="L2169">    return latestEonOrHighestEonothem;</span>
+<span class="fc" id="L2206">    return latestEonOrHighestEonothem;</span>
   }
 
   public void setLatestEonOrHighestEonothem(String latestEonOrHighestEonothem) {
-<span class="nc" id="L2173">    this.latestEonOrHighestEonothem = latestEonOrHighestEonothem;</span>
-<span class="nc" id="L2174">  }</span>
+<span class="nc" id="L2210">    this.latestEonOrHighestEonothem = latestEonOrHighestEonothem;</span>
+<span class="nc" id="L2211">  }</span>
 
   @Nullable
   public String getEarliestEraOrLowestErathem() {
-<span class="fc" id="L2178">    return earliestEraOrLowestErathem;</span>
+<span class="fc" id="L2215">    return earliestEraOrLowestErathem;</span>
   }
 
   public void setEarliestEraOrLowestErathem(String earliestEraOrLowestErathem) {
-<span class="nc" id="L2182">    this.earliestEraOrLowestErathem = earliestEraOrLowestErathem;</span>
-<span class="nc" id="L2183">  }</span>
+<span class="nc" id="L2219">    this.earliestEraOrLowestErathem = earliestEraOrLowestErathem;</span>
+<span class="nc" id="L2220">  }</span>
 
   @Nullable
   public String getLatestEraOrHighestErathem() {
-<span class="fc" id="L2187">    return latestEraOrHighestErathem;</span>
+<span class="fc" id="L2224">    return latestEraOrHighestErathem;</span>
   }
 
   public void setLatestEraOrHighestErathem(String latestEraOrHighestErathem) {
-<span class="nc" id="L2191">    this.latestEraOrHighestErathem = latestEraOrHighestErathem;</span>
-<span class="nc" id="L2192">  }</span>
+<span class="nc" id="L2228">    this.latestEraOrHighestErathem = latestEraOrHighestErathem;</span>
+<span class="nc" id="L2229">  }</span>
 
   @Nullable
   public String getEarliestPeriodOrLowestSystem() {
-<span class="fc" id="L2196">    return earliestPeriodOrLowestSystem;</span>
+<span class="fc" id="L2233">    return earliestPeriodOrLowestSystem;</span>
   }
 
   public void setEarliestPeriodOrLowestSystem(String earliestPeriodOrLowestSystem) {
-<span class="nc" id="L2200">    this.earliestPeriodOrLowestSystem = earliestPeriodOrLowestSystem;</span>
-<span class="nc" id="L2201">  }</span>
+<span class="nc" id="L2237">    this.earliestPeriodOrLowestSystem = earliestPeriodOrLowestSystem;</span>
+<span class="nc" id="L2238">  }</span>
 
   @Nullable
   public String getLatestPeriodOrHighestSystem() {
-<span class="fc" id="L2205">    return latestPeriodOrHighestSystem;</span>
+<span class="fc" id="L2242">    return latestPeriodOrHighestSystem;</span>
   }
 
   public void setLatestPeriodOrHighestSystem(String latestPeriodOrHighestSystem) {
-<span class="nc" id="L2209">    this.latestPeriodOrHighestSystem = latestPeriodOrHighestSystem;</span>
-<span class="nc" id="L2210">  }</span>
+<span class="nc" id="L2246">    this.latestPeriodOrHighestSystem = latestPeriodOrHighestSystem;</span>
+<span class="nc" id="L2247">  }</span>
 
   @Nullable
   public String getEarliestEpochOrLowestSeries() {
-<span class="fc" id="L2214">    return earliestEpochOrLowestSeries;</span>
+<span class="fc" id="L2251">    return earliestEpochOrLowestSeries;</span>
   }
 
   public void setEarliestEpochOrLowestSeries(String earliestEpochOrLowestSeries) {
-<span class="nc" id="L2218">    this.earliestEpochOrLowestSeries = earliestEpochOrLowestSeries;</span>
-<span class="nc" id="L2219">  }</span>
+<span class="nc" id="L2255">    this.earliestEpochOrLowestSeries = earliestEpochOrLowestSeries;</span>
+<span class="nc" id="L2256">  }</span>
 
   @Nullable
   public String getLatestEpochOrHighestSeries() {
-<span class="fc" id="L2223">    return latestEpochOrHighestSeries;</span>
+<span class="fc" id="L2260">    return latestEpochOrHighestSeries;</span>
   }
 
   public void setLatestEpochOrHighestSeries(String latestEpochOrHighestSeries) {
-<span class="nc" id="L2227">    this.latestEpochOrHighestSeries = latestEpochOrHighestSeries;</span>
-<span class="nc" id="L2228">  }</span>
+<span class="nc" id="L2264">    this.latestEpochOrHighestSeries = latestEpochOrHighestSeries;</span>
+<span class="nc" id="L2265">  }</span>
 
   @Nullable
   public String getEarliestAgeOrLowestStage() {
-<span class="fc" id="L2232">    return earliestAgeOrLowestStage;</span>
+<span class="fc" id="L2269">    return earliestAgeOrLowestStage;</span>
   }
 
   public void setEarliestAgeOrLowestStage(String earliestAgeOrLowestStage) {
-<span class="nc" id="L2236">    this.earliestAgeOrLowestStage = earliestAgeOrLowestStage;</span>
-<span class="nc" id="L2237">  }</span>
+<span class="nc" id="L2273">    this.earliestAgeOrLowestStage = earliestAgeOrLowestStage;</span>
+<span class="nc" id="L2274">  }</span>
 
   @Nullable
   public String getLatestAgeOrHighestStage() {
-<span class="fc" id="L2241">    return latestAgeOrHighestStage;</span>
+<span class="fc" id="L2278">    return latestAgeOrHighestStage;</span>
   }
 
   public void setLatestAgeOrHighestStage(String latestAgeOrHighestStage) {
-<span class="nc" id="L2245">    this.latestAgeOrHighestStage = latestAgeOrHighestStage;</span>
-<span class="nc" id="L2246">  }</span>
+<span class="nc" id="L2282">    this.latestAgeOrHighestStage = latestAgeOrHighestStage;</span>
+<span class="nc" id="L2283">  }</span>
 
   @Nullable
   public String getLowestBiostratigraphicZone() {
-<span class="fc" id="L2250">    return lowestBiostratigraphicZone;</span>
+<span class="fc" id="L2287">    return lowestBiostratigraphicZone;</span>
   }
 
   public void setLowestBiostratigraphicZone(String lowestBiostratigraphicZone) {
-<span class="nc" id="L2254">    this.lowestBiostratigraphicZone = lowestBiostratigraphicZone;</span>
-<span class="nc" id="L2255">  }</span>
+<span class="nc" id="L2291">    this.lowestBiostratigraphicZone = lowestBiostratigraphicZone;</span>
+<span class="nc" id="L2292">  }</span>
 
   @Nullable
   public String getHighestBiostratigraphicZone() {
-<span class="fc" id="L2259">    return highestBiostratigraphicZone;</span>
+<span class="fc" id="L2296">    return highestBiostratigraphicZone;</span>
   }
 
   public void setHighestBiostratigraphicZone(String highestBiostratigraphicZone) {
-<span class="nc" id="L2263">    this.highestBiostratigraphicZone = highestBiostratigraphicZone;</span>
-<span class="nc" id="L2264">  }</span>
+<span class="nc" id="L2300">    this.highestBiostratigraphicZone = highestBiostratigraphicZone;</span>
+<span class="nc" id="L2301">  }</span>
 
   @Nullable
   public String getGroup() {
-<span class="fc" id="L2268">    return group;</span>
+<span class="fc" id="L2305">    return group;</span>
   }
 
   public void setGroup(String group) {
-<span class="nc" id="L2272">    this.group = group;</span>
-<span class="nc" id="L2273">  }</span>
+<span class="nc" id="L2309">    this.group = group;</span>
+<span class="nc" id="L2310">  }</span>
 
   @Nullable
   public String getFormation() {
-<span class="fc" id="L2277">    return formation;</span>
+<span class="fc" id="L2314">    return formation;</span>
   }
 
   public void setFormation(String formation) {
-<span class="nc" id="L2281">    this.formation = formation;</span>
-<span class="nc" id="L2282">  }</span>
+<span class="nc" id="L2318">    this.formation = formation;</span>
+<span class="nc" id="L2319">  }</span>
 
   @Nullable
   public String getMember() {
-<span class="fc" id="L2286">    return member;</span>
+<span class="fc" id="L2323">    return member;</span>
   }
 
   public void setMember(String member) {
-<span class="nc" id="L2290">    this.member = member;</span>
-<span class="nc" id="L2291">  }</span>
+<span class="nc" id="L2327">    this.member = member;</span>
+<span class="nc" id="L2328">  }</span>
 
   @Nullable
   public String getBed() {
-<span class="fc" id="L2295">    return bed;</span>
+<span class="fc" id="L2332">    return bed;</span>
   }
 
   public void setBed(String bed) {
-<span class="nc" id="L2299">    this.bed = bed;</span>
-<span class="nc" id="L2300">  }</span>
+<span class="nc" id="L2336">    this.bed = bed;</span>
+<span class="nc" id="L2337">  }</span>
 
   public String getRecordedBy() {
-<span class="fc" id="L2303">    return recordedBy;</span>
+<span class="fc" id="L2340">    return recordedBy;</span>
   }
 
   public void setRecordedBy(String recordedBy) {
-<span class="nc" id="L2307">    this.recordedBy = recordedBy;</span>
-<span class="nc" id="L2308">  }</span>
+<span class="nc" id="L2344">    this.recordedBy = recordedBy;</span>
+<span class="nc" id="L2345">  }</span>
 
   public String getIdentifiedBy() {
-<span class="fc" id="L2311">    return identifiedBy;</span>
+<span class="fc" id="L2348">    return identifiedBy;</span>
   }
 
   public void setIdentifiedBy(String identifiedBy) {
-<span class="nc" id="L2315">    this.identifiedBy = identifiedBy;</span>
-<span class="nc" id="L2316">  }</span>
+<span class="nc" id="L2352">    this.identifiedBy = identifiedBy;</span>
+<span class="nc" id="L2353">  }</span>
 
   public String getPreparations() {
-<span class="fc" id="L2319">    return preparations;</span>
+<span class="fc" id="L2356">    return preparations;</span>
   }
 
   public void setPreparations(String preparations) {
-<span class="nc" id="L2323">    this.preparations = preparations;</span>
-<span class="nc" id="L2324">  }</span>
+<span class="nc" id="L2360">    this.preparations = preparations;</span>
+<span class="nc" id="L2361">  }</span>
 
   public String getSamplingProtocol() {
-<span class="fc" id="L2327">    return samplingProtocol;</span>
+<span class="fc" id="L2364">    return samplingProtocol;</span>
   }
 
   public void setSamplingProtocol(String samplingProtocol) {
-<span class="nc" id="L2331">    this.samplingProtocol = samplingProtocol;</span>
-<span class="nc" id="L2332">  }</span>
+<span class="nc" id="L2368">    this.samplingProtocol = samplingProtocol;</span>
+<span class="nc" id="L2369">  }</span>
 
   @Deprecated
   public List&lt;String&gt; getDnaSequenceID() {
-<span class="fc" id="L2336">    return dnaSequenceID;</span>
+<span class="fc" id="L2373">    return dnaSequenceID;</span>
   }
 
   @Deprecated
   public void setDnaSequenceID(List&lt;String&gt; dnaSequenceID) {
-<span class="fc" id="L2341">    this.dnaSequenceID = dnaSequenceID;</span>
-<span class="fc" id="L2342">  }</span>
+<span class="fc" id="L2378">    this.dnaSequenceID = dnaSequenceID;</span>
+<span class="fc" id="L2379">  }</span>
 
   public Map&lt;String, Classification&gt; getClassifications() {
-<span class="fc" id="L2345">    return classifications;</span>
+<span class="fc" id="L2382">    return classifications;</span>
   }
 
   public void setClassifications(Map&lt;String, Classification&gt; classifications) {
-<span class="nc" id="L2349">    this.classifications = classifications;</span>
-<span class="nc" id="L2350">  }</span>
+<span class="nc" id="L2386">    this.classifications = classifications;</span>
+<span class="nc" id="L2387">  }</span>
 
   /**
    * Convenience method checking if any spatial validation rule has not passed.
@@ -2355,12 +2392,12 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
    */
   @JsonIgnore
   public boolean hasSpatialIssue() {
-<span class="fc bfc" id="L2358" title="All 2 branches covered.">    for (OccurrenceIssue rule : OccurrenceIssue.GEOSPATIAL_RULES) {</span>
-<span class="fc bfc" id="L2359" title="All 2 branches covered.">      if (issues.contains(rule)) {</span>
-<span class="fc" id="L2360">        return true;</span>
+<span class="fc bfc" id="L2395" title="All 2 branches covered.">    for (OccurrenceIssue rule : OccurrenceIssue.GEOSPATIAL_RULES) {</span>
+<span class="fc bfc" id="L2396" title="All 2 branches covered.">      if (issues.contains(rule)) {</span>
+<span class="fc" id="L2397">        return true;</span>
       }
-<span class="fc" id="L2362">    }</span>
-<span class="fc" id="L2363">    return false;</span>
+<span class="fc" id="L2399">    }</span>
+<span class="fc" id="L2400">    return false;</span>
   }
 
   /**
@@ -2369,17 +2406,17 @@ public class Occurrence extends VerbatimOccurrence implements LinneanClassificat
    */
   @JsonAnyGetter
   private Map&lt;String, String&gt; jsonVerbatimFields() {
-<span class="fc" id="L2372">    Map&lt;String, String&gt; extendedProps = new HashMap&lt;&gt;();</span>
-<span class="fc bfc" id="L2373" title="All 2 branches covered.">    for (Map.Entry&lt;Term, String&gt; prop : getVerbatimFields().entrySet()) {</span>
-<span class="fc" id="L2374">      Term t = prop.getKey();</span>
-<span class="fc bfc" id="L2375" title="All 4 branches covered.">      if (t instanceof UnknownTerm || PROPERTIES.contains(t.simpleName())) {</span>
-<span class="fc" id="L2376">        extendedProps.put(t.qualifiedName(), prop.getValue());</span>
+<span class="fc" id="L2409">    Map&lt;String, String&gt; extendedProps = new HashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L2410" title="All 2 branches covered.">    for (Map.Entry&lt;Term, String&gt; prop : getVerbatimFields().entrySet()) {</span>
+<span class="fc" id="L2411">      Term t = prop.getKey();</span>
+<span class="fc bfc" id="L2412" title="All 4 branches covered.">      if (t instanceof UnknownTerm || PROPERTIES.contains(t.simpleName())) {</span>
+<span class="fc" id="L2413">        extendedProps.put(t.qualifiedName(), prop.getValue());</span>
       } else {
         // render all terms in controlled enumerations as simple names only - unless we have a property of that name already!
-<span class="fc" id="L2379">        extendedProps.put(t.simpleName(), prop.getValue());</span>
+<span class="fc" id="L2416">        extendedProps.put(t.simpleName(), prop.getValue());</span>
       }
-<span class="fc" id="L2381">    }</span>
-<span class="fc" id="L2382">    return extendedProps;</span>
+<span class="fc" id="L2418">    }</span>
+<span class="fc" id="L2419">    return extendedProps;</span>
   }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
